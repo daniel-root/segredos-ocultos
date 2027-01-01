@@ -29,21 +29,32 @@
 
 **Cenas de busca (3 cenas, 8 objetos cada, 24 no total):**
 
-| Cena | Fundo | Objetos |
+| Busca | Fundo | Objetos |
 | :--- | :--- | :--- |
-| 1. Sala de Lucas | `fundo_investigacao` | Cadáver, Símbolos, Velas, Papéis, Livro, Faca, Relógio, Vaso *(proposta: 8 dos 12 atuais; sobram Travesseiro, Pato, Controle e Meia)* |
-| 2. Cozinha | `cozinha` | 8 objetos, proposta do Agente de Arte. Pode reaproveitar os 4 sobrantes da sala (travesseiro, pato, controle, meia) se fizerem sentido narrativo |
-| 3. Corredor | `corredor` | 8 objetos, proposta do Agente de Arte. Mesma regra da Cozinha |
+| 1. Cozinha de Ana Paula | `cozinha` | 8 objetos: o que ela leva ao sair, o que o tremor derrubou e sinais estranhos. Sem evidência do crime |
+| 2. Corredor | `corredor` | 8 objetos: vestígios entre os dois apartamentos, incluindo o envelope |
+| 3. Sala de Lucas | `fundo_investigacao` | Cadáver, Símbolos, Velas, Papéis, Livro, Faca, Relógio, Vaso |
 
-**Onde ficam:** só a Sala (`fundo_investigacao`) é do apartamento de Lucas. Rua, Banheiro, Varanda e Cozinha são o prólogo de Ana Paula, e a Cozinha é a dela. Depois do barulho, ela atravessa o Corredor e entra no apartamento de Lucas.
+**Cenas narrativas (3, só diálogo, sem busca):** Rua (`rua`), Banheiro (`banheiro`), Varanda (`varanda`).
 
-**Ordem das buscas: em aberto.** A numeração da tabela não define a sequência. As opções são Cozinha → Corredor → Sala, ou Cozinha → Corredor (diálogo) → Sala → Corredor (busca). A ordem (`cenas`) e o momento da escolha dos 2 finais (`escolha_final_apos_cena`) ficam em `godot/dados/capitulo_01.json`, não no código.
+**Ordem das cenas:** Rua → Banheiro → Varanda → **Cozinha** → **Corredor** → **Sala de Lucas** → escolha final → `floresta`.
 
-**Cenas narrativas (3 cenas, só diálogo, sem busca):** Rua (`rua`), Banheiro (`banheiro`), Varanda (`varanda`).
+**Dona ou dono de cada cômodo:**
+
+| Cena | De quem é |
+| :--- | :--- |
+| Rua | Espaço público |
+| Banheiro, Varanda, Cozinha | Ana Paula |
+| Corredor | Área comum entre os dois apartamentos |
+| Sala (`fundo_investigacao`) | Lucas. É o único cômodo dele no MVP |
+
+**Escolha dos 2 finais:** após o 8º objeto da Sala de Lucas. No `godot/dados/capitulo_01.json`, a ordem fica em `cenas` e `escolha_final_apos_cena` aponta para `sala`.
+
+**Envelope:** Ana Paula o recolhe no Corredor (é um dos 8 objetos) e só o abre depois do 8º objeto da Sala, no momento da escolha final.
 
 **Sequência:** cada cena de busca começa com uma fala sobre o fundo. Exemplo: "A porta do vizinho está aberta", antes do Corredor.
 
-**Fora do MVP:** `casa.webp` (sala de Paula na chegada) não conta como cena. Pode virar fundo rápido de abertura, se a equipe precisar contextualizar Ana Paula antes do apartamento de Lucas.
+**Fora do MVP:** `casa.webp` (sala de Ana Paula) não entra no jogo, nem como cena nem como fundo de abertura. A fala de chegada em casa acontece no Banheiro.
 
 ## A4. Regras de Hidden Objects (valores oficiais)
 
@@ -91,9 +102,9 @@
 | `rua.webp` | Narrativa | MANTER |
 | `banheiro.webp` | Narrativa | MANTER |
 | `varanda.webp` | Narrativa | MANTER |
-| `cozinha.webp` | Busca 2 | MANTER |
-| `corredor.webp` | Busca 3 | MANTER |
-| `casa.webp` | Fora do MVP. Pode virar fundo rápido de abertura | ARQUIVAR (volta só se a abertura precisar) |
+| `cozinha.webp` | Busca 1 | MANTER |
+| `corredor.webp` | Busca 2 | MANTER |
+| `casa.webp` | Fora do MVP | ARQUIVAR |
 | `floresta.jpg` | Tela final rápida: liga o caso de Fortaleza à primeira lenda | MANTER |
 | `fundo_investigacao.webp` (raiz) | Não usado; o jogo usa `jogo/fundo_investigacao.webp` | ARQUIVAR (Arte entrega o mestre) |
 | `fundo_investigacao.jpg` | Não usado | ARQUIVAR |
@@ -125,14 +136,14 @@
 ## B4. Pendências de arte (o que falta produzir)
 
 1. **Mestres lossless das cenas:** `fundo_investigacao`, `cozinha`, `corredor`, `rua`, `banheiro`, `varanda`, `fortaleza`, `inicio`, `fim`, `floresta`. Formato PNG ou WebP lossless, com resolução igual ou maior que 1344×756. Não bloqueia o MVP técnico: os `.webp` atuais são substituídos com os mesmos nomes.
-2. **Itens das cenas 2 e 3 (16 no total):** 4 sprites podem vir da sala (travesseiro, pato, controle, meia), então faltam **12 PNG novos** com alfa. **Delegado ao Agente de Arte:** propor os 8 objetos de cada cena. Pode reaproveitar os 4 sobrantes (travesseiro, pato, controle, meia) se fizerem sentido narrativo, ou criar 12 itens temáticos novos.
+2. **Itens da Cozinha e do Corredor (16 no total):** são **16 PNG novos** com alfa. Os 4 sobrantes da Sala (travesseiro, pato, controle, meia) não são usados. Lista proposta em `ARTE_CAP1.md`.
 3. **Escala única dos objetos:** hoje variam de 41 a 363 px de largura. Definir uma escala por cena e aplicar a todos os sprites.
 4. **Ana Paula:** confirmar o `paula_em_pe.png` (344×1036) como versão oficial. Se ele for o único, o sprite de retrato de diálogo também precisa ser produzido.
 
 ## B5. Decisões fechadas
 
-1. **`casa.webp`:** fora do MVP. Pode virar fundo rápido de abertura, se necessário.
-2. **Itens da Cozinha e do Corredor:** delegados ao Agente de Arte, que propõe 8 por cena. Pode reaproveitar os 4 sobrantes da sala ou criar 12 temáticos.
+1. **`casa.webp`:** fora do MVP. A fala de chegada em casa acontece no Banheiro.
+2. **Itens da Cozinha e do Corredor:** 8 por cena, todos novos, propostos pelo Agente de Arte.
 3. **Combo:** +20 por acerto a partir do 2º seguido, com teto de +100 por cena.
 4. **Bônus de tempo restante:** removido no MVP.
 5. **Dica:** destaca só a área por 3 s, com cooldown de 30 s.
@@ -140,3 +151,6 @@
 7. **Toque no `exu`:** área neutra, sem penalidade. A regra vale para outros enfeites marcados com `"neutro": true`.
 8. **Engine:** Godot 4.8 stable, versão travada do MVP.
 9. **Originais lossless:** não bloqueiam o MVP técnico. Importar os `.webp` atuais e substituir depois, mantendo os nomes.
+10. **Ordem das buscas:** Cozinha → Corredor → Sala de Lucas.
+11. **Escolha dos 2 finais:** após o 8º objeto da Sala (`escolha_final_apos_cena`: `sala`).
+12. **Envelope:** recolhido no Corredor, aberto após a Sala.
