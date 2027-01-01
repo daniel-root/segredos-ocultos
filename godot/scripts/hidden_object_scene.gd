@@ -1,0 +1,264 @@
+extends Node2D
+## Cena reutilizável de Hidden Objects. Todo o conteúdo vem do JSON da cena atual.
+
+const Dados := preload("res://scripts/dados.gd")
+const PartidaBusca := preload("res://scripts/partida_busca.gd")
+const ObjetoEscondido := preload("res://scripts/objeto_escondido.gd")
+const AreaDica := preload("res://scripts/area_dica.gd")
+const Hud := preload("res://scripts/hud.gd")
+
+const TAMANHO_CENA: Vector2 = Vector2(1280.0, 720.0)
+const COR_ACERTO: Color = Color(1.0, 0.89, 0.3)
+const COR_ERRO: Color = Color(1.0, 0.42, 0.42)
+
+var _dados: Dictionary = {}
+var _partida: PartidaBusca = null
+var _objetos: Array[ObjetoEscondido] = []
+var _pistas_achadas: Array[String] = []
+var _id_da_dica: String = ""
+var _jogando: bool = false
+
+@onready var _mundo: Node2D = $Mundo
+@onready var _fundo: Sprite2D = $Mundo/Fundo
+@onready var _enfeites: Node2D = $Mundo/Enfeites
+@onready var _camada_objetos: Node2D = $Mundo/Objetos
+@onready var _area_dica: AreaDica = $Mundo/AreaDica
+@onready var _efeitos: Node2D = $Mundo/Efeitos
+@onready var _hud: Hud = $HUD
+
+
+func _ready() -> void:
+	# Permite rodar esta cena direto pelo editor (F6), sem passar pelo título.
+	if not GameManager.cena_pronta(GameManager.cena_atual):
+		GameManager.cena_atual = GameManager.primeira_cena_pronta()
+	_dados = GameManager.dados_da_cena(GameManager.cena_atual)
+	get_viewport().size_changed.connect(_centralizar)
+	GameManager.modo_relaxado_mudou.connect(_ao_mudar_modo_relaxado)
+	_hud.dica_pedida.connect(_ao_pedir_dica)
+	_hud.pausa_pedida.connect(_pausar)
+	_centralizar()
+	_montar_fundo()
+	_preparar_partida()
+	AudioManager.tocar_musica()
+	var fala: String = Dados.texto_opcional(_dados, "fala_abertura")
+	_hud.mostrar_aviso(str(_dados["nome"]), fala, [
+		{"texto": Dados.texto("comecar"), "acao": _comecar},
+	])
+
+
+func _process(delta: float) -> void:
+	if _jogando:
+		_partida.avancar(delta)
+
+
+func _notification(what: int) -> void:
+	# No celular, sair do app durante a busca abre a pausa.
+	if what == NOTIFICATION_APPLICATION_PAUSED and _jogando:
+		_pausar()
+
+
+## O toque chega aqui como clique (emulate_mouse_from_touch é o padrão do Godot).
+## Cliques na interface são consumidos pela HUD e não contam como erro.
+func _unhandled_input(evento: InputEvent) -> void:
+	var clique: InputEventMouseButton = evento as InputEventMouseButton
+	if not _jogando or clique == null:
+		return
+	if not clique.pressed or clique.button_index != MOUSE_BUTTON_LEFT:
+		return
+	var local: InputEventMouseButton = _mundo.make_input_local(clique) as InputEventMouseButton
+	# A moldura lateral não faz parte da cena: não acerta nem erra.
+	if not Rect2(Vector2.ZERO, TAMANHO_CENA).has_point(local.position):
+		return
+	var objeto: ObjetoEscondido = _objeto_em(local.position)
+	if objeto != null:
+		_acertar(objeto)
+	elif not _em_area_neutra(local.position):
+		_errar(local.position)
+
+
+# --- Montagem ---
+
+## Em telas mais largas que 16:9, a cena fica no centro e a moldura cobre o resto.
+func _centralizar() -> void:
+	_mundo.position = ((get_viewport_rect().size - TAMANHO_CENA) / 2.0).round()
+
+
+func _montar_fundo() -> void:
+	_fundo.texture = load(str(_dados["fundo"])) as Texture2D
+	if _fundo.texture != null:
+		_fundo.scale = TAMANHO_CENA / _fundo.texture.get_size()
+	for dados: Dictionary in _dados.get("enfeites", []):
+		_enfeites.add_child(ObjetoEscondido.criar_sprite(dados))
+
+
+## Deixa a cena no estado inicial. Também é o que "Tentar Novamente" executa.
+func _preparar_partida() -> void:
+	for filho: Node in _camada_objetos.get_children() + _efeitos.get_children():
+		filho.queue_free()
+	_objetos.clear()
+	_pistas_achadas.clear()
+	_area_dica.esconder()
+	var ids: Array[String] = []
+	for dados: Dictionary in _dados["objetos"]:
+		var objeto: ObjetoEscondido = ObjetoEscondido.new()
+		objeto.configurar(dados)
+		_camada_objetos.add_child(objeto)
+		_objetos.append(objeto)
+		ids.append(objeto.id)
+	if OS.is_debug_build():
+		_conferir_hitboxes()
+	_partida = PartidaBusca.new(ids, GameManager.modo_relaxado)
+	_partida.tempo_mudou.connect(_hud.mostrar_tempo)
+	_partida.pontos_mudaram.connect(_hud.mostrar_pontos)
+	_partida.dica_mudou.connect(_hud.mostrar_recarga_dica)
+	_partida.tempo_esgotado.connect(_ao_esgotar_tempo)
+	_hud.montar_lista(_objetos)
+	_hud.mostrar_modo_relaxado(GameManager.modo_relaxado)
+	_partida.emitir_estado()
+
+
+## Avisa no console quando o JSON tem áreas de acerto sobrepostas ou pequenas.
+func _conferir_hitboxes() -> void:
+	for i: int in _objetos.size():
+		var objeto: ObjetoEscondido = _objetos[i]
+		var minimo: Vector2 = ObjetoEscondido.HITBOX_MINIMA
+		if objeto.hitbox.size.x < minimo.x or objeto.hitbox.size.y < minimo.y:
+			push_warning("Hitbox menor que 88x88: %s" % objeto.id)
+		for j: int in range(i + 1, _objetos.size()):
+			if objeto.hitbox.intersects(_objetos[j].hitbox):
+				push_warning("Hitbox sobreposta: %s e %s" % [objeto.id, _objetos[j].id])
+		for enfeite: Dictionary in _dados.get("enfeites", []):
+			if objeto.hitbox.intersects(Dados.ler_rect(enfeite["caixa"])):
+				push_warning("Hitbox de %s invade o enfeite %s" % [objeto.id, str(enfeite["id"])])
+
+
+# --- Jogo ---
+
+func _comecar() -> void:
+	_jogando = true
+
+
+func _tentar_novamente() -> void:
+	_preparar_partida()
+	AudioManager.tocar_musica()
+	_comecar()
+
+
+func _pausar() -> void:
+	if _jogando:
+		_hud.abrir_pausa()
+
+
+## As hitboxes têm prioridade. A caixa do desenho vale em seguida, para que clicar em
+## uma parte visível fora de uma hitbox recortada (ex.: cadáver) não conte como erro.
+func _objeto_em(ponto: Vector2) -> ObjetoEscondido:
+	for objeto: ObjetoEscondido in _objetos:
+		if not objeto.achado and objeto.hitbox.has_point(ponto):
+			return objeto
+	for objeto: ObjetoEscondido in _objetos:
+		if not objeto.achado and objeto.caixa.has_point(ponto):
+			return objeto
+	return null
+
+
+## Enfeites com "neutro": true no JSON (ex.: objetos de devoção) ignoram o clique:
+## sem som, sem quebrar o combo e sem contar para a penalidade.
+func _em_area_neutra(ponto: Vector2) -> bool:
+	for enfeite: Dictionary in _dados.get("enfeites", []):
+		if enfeite.get("neutro") != true:
+			continue
+		# Mesma folga de toque dos objetos, que já foram testados antes e têm prioridade.
+		var caixa: Rect2 = Dados.ler_rect(enfeite["caixa"])
+		var tamanho: Vector2 = caixa.size.max(ObjetoEscondido.HITBOX_MINIMA)
+		if Rect2(caixa.get_center() - tamanho / 2.0, tamanho).has_point(ponto):
+			return true
+	return false
+
+
+func _acertar(objeto: ObjetoEscondido) -> void:
+	var ganho: int = _partida.acertar(objeto.id)
+	if ganho == 0:
+		return
+	objeto.coletar()
+	AudioManager.tocar_efeito("acerto")
+	_hud.marcar_achado(objeto.id)
+	if objeto.id == _id_da_dica:
+		_area_dica.esconder()
+	var valores: Dictionary = {"nome": objeto.nome, "pontos": ganho}
+	_texto_flutuante(objeto.position, Dados.texto("acerto", valores), COR_ACERTO)
+	# Impede cliques enquanto a pista ou a vitória estão na tela.
+	_jogando = not _partida.todos_achados()
+	if objeto.pista.is_empty():
+		_conferir_vitoria()
+		return
+	_pistas_achadas.append("%s/%s" % [GameManager.cena_atual, objeto.id])
+	_hud.mostrar_aviso(Dados.texto("nova_pista"), objeto.pista, [
+		{"texto": Dados.texto("continuar"), "acao": _conferir_vitoria},
+	], objeto.textura)
+
+
+func _errar(ponto: Vector2) -> void:
+	AudioManager.tocar_efeito("erro")
+	var texto: String = Dados.texto("erro")
+	if _partida.errar():
+		var valor: int = int(Dados.regra("penalidade_segundos"))
+		texto = Dados.texto("penalidade", {"valor": valor})
+	_texto_flutuante(ponto, texto, COR_ERRO)
+
+
+func _ao_pedir_dica() -> void:
+	if not _jogando:
+		return
+	var id: String = _partida.pedir_dica()
+	for objeto: ObjetoEscondido in _objetos:
+		if objeto.id == id:
+			_id_da_dica = id
+			_area_dica.mostrar(objeto.hitbox, Dados.regra("dica_destaque_segundos"))
+			AudioManager.tocar_efeito("dica")
+
+
+func _ao_mudar_modo_relaxado(ativo: bool) -> void:
+	_partida.relaxado = ativo
+	_hud.mostrar_modo_relaxado(ativo)
+
+
+func _conferir_vitoria() -> void:
+	if not _partida.todos_achados():
+		return
+	AudioManager.parar_musica()
+	AudioManager.tocar_efeito("vitoria")
+	var tem_proxima: bool = GameManager.concluir_cena(_partida.pontos, _pistas_achadas)
+	var texto: String = Dados.texto("vitoria_texto", {"pontos": _partida.pontos})
+	var botoes: Array[Dictionary] = []
+	if tem_proxima:
+		botoes.append({"texto": Dados.texto("proxima_cena"), "acao": GameManager.abrir_cena_atual})
+	botoes.append({"texto": Dados.texto("voltar_menu"), "acao": GameManager.abrir_titulo})
+	_hud.mostrar_aviso(Dados.texto("vitoria_titulo"), texto, botoes)
+
+
+func _ao_esgotar_tempo() -> void:
+	_jogando = false
+	AudioManager.parar_musica()
+	AudioManager.tocar_efeito("derrota")
+	_hud.mostrar_aviso(Dados.texto("falha_titulo"), Dados.texto("falha_texto"), [
+		{"texto": Dados.texto("tentar_novamente"), "acao": _tentar_novamente},
+		{"texto": Dados.texto("voltar_menu"), "acao": GameManager.abrir_titulo},
+	])
+
+
+func _texto_flutuante(ponto: Vector2, texto: String, cor: Color) -> void:
+	var rotulo: Label = Label.new()
+	rotulo.text = texto
+	rotulo.add_theme_font_size_override("font_size", 34)
+	rotulo.add_theme_color_override("font_color", cor)
+	rotulo.add_theme_color_override("font_outline_color", Color.BLACK)
+	rotulo.add_theme_constant_override("outline_size", 10)
+	_efeitos.add_child(rotulo)
+	# Centraliza no ponto sem deixar o texto sair da cena.
+	var limite: Vector2 = TAMANHO_CENA - rotulo.get_minimum_size()
+	var origem: Vector2 = ponto - rotulo.get_minimum_size() / 2.0
+	rotulo.position = origem.clamp(Vector2(0.0, 50.0), limite)
+	var animacao: Tween = rotulo.create_tween()
+	animacao.tween_property(rotulo, "position:y", rotulo.position.y - 50.0, 1.0)
+	animacao.parallel().tween_property(rotulo, "modulate:a", 0.0, 1.0).set_trans(Tween.TRANS_QUAD)
+	animacao.tween_callback(rotulo.queue_free)

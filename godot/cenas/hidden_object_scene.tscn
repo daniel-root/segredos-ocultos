@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/hidden_object_scene.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/area_dica.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/moldura.gd" id="3"]
+[ext_resource type="PackedScene" path="res://cenas/hud.tscn" id="4"]
+
+[node name="HiddenObjectScene" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Mundo" type="Node2D" parent="."]
+
+[node name="Fundo" type="Sprite2D" parent="Mundo"]
+centered = false
+
+[node name="Enfeites" type="Node2D" parent="Mundo"]
+
+[node name="Objetos" type="Node2D" parent="Mundo"]
+
+[node name="AreaDica" type="Node2D" parent="Mundo"]
+script = ExtResource("2")
+
+[node name="Efeitos" type="Node2D" parent="Mundo"]
+
+[node name="CamadaMoldura" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Moldura" type="Control" parent="CamadaMoldura"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="HUD" parent="." instance=ExtResource("4")]

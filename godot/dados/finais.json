@@ -1,0 +1,6 @@
+{
+  "finais": [
+    { "id": "final_a", "titulo": null, "texto": null, "condicao": null, "fundo": "res://assets/cenarios/floresta.jpg" },
+    { "id": "final_b", "titulo": null, "texto": null, "condicao": null, "fundo": "res://assets/cenarios/floresta.jpg" }
+  ]
+}

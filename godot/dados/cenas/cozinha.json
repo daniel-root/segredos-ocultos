@@ -1,0 +1,8 @@
+{
+  "id": "cozinha",
+  "nome": "Cozinha de Ana Paula",
+  "fundo": "res://assets/cenarios/cozinha.webp",
+  "fala_abertura": null,
+  "enfeites": [],
+  "objetos": []
+}
