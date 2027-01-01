@@ -230,10 +230,8 @@ func _conferir_vitoria() -> void:
 	var tem_proxima: bool = GameManager.concluir_cena(_partida.pontos, _pistas_achadas)
 	var texto: String = Dados.texto("vitoria_texto", {"pontos": _partida.pontos})
 	var botoes: Array[Dictionary] = []
-	if tem_proxima and GameManager.cena_pronta(GameManager.cena_atual):
+	if tem_proxima:
 		botoes.append({"texto": Dados.texto("proxima_cena"), "acao": GameManager.abrir_cena_atual})
-	elif tem_proxima:
-		texto += "\n" + Dados.texto("cena_em_producao")
 	botoes.append({"texto": Dados.texto("voltar_menu"), "acao": GameManager.abrir_titulo})
 	_hud.mostrar_aviso(Dados.texto("vitoria_titulo"), texto, botoes)
 

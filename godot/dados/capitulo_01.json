@@ -2,10 +2,10 @@
   "id": "capitulo_01",
   "titulo": "Capítulo 1: Fortaleza (CE)",
   "cenas": [
-    { "id": "sala", "arquivo": "res://dados/cenas/sala.json" },
     { "id": "cozinha", "arquivo": "res://dados/cenas/cozinha.json" },
-    { "id": "corredor", "arquivo": "res://dados/cenas/corredor.json" }
+    { "id": "corredor", "arquivo": "res://dados/cenas/corredor.json" },
+    { "id": "sala", "arquivo": "res://dados/cenas/sala.json" }
   ],
-  "escolha_final_apos_cena": null,
+  "escolha_final_apos_cena": "sala",
   "finais": "res://dados/finais.json"
 }

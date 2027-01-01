@@ -55,15 +55,15 @@ func tem_progresso() -> bool:
 
 ## Apaga o progresso e mantém as configurações.
 func novo_jogo() -> void:
-	cena_atual = primeira_cena()
+	cena_atual = primeira_cena_pronta()
 	cenas_concluidas.clear()
 	pontos_por_cena.clear()
 	pistas.clear()
 	salvar()
 
 
-## Registra o resultado da cena atual e aponta para a próxima.
-## Devolve true se existe uma próxima cena no capítulo.
+## Registra o resultado da cena atual e aponta para a próxima que já tem conteúdo.
+## Devolve false se não houver outra cena para jogar.
 func concluir_cena(pontos: int, pistas_da_cena: Array[String]) -> bool:
 	pontos_por_cena[cena_atual] = pontos
 	if not cenas_concluidas.has(cena_atual):
@@ -71,13 +71,11 @@ func concluir_cena(pontos: int, pistas_da_cena: Array[String]) -> bool:
 	for pista: String in pistas_da_cena:
 		if not pistas.has(pista):
 			pistas.append(pista)
-	var ordem: Array[String] = _ids_das_cenas()
-	var proxima: int = ordem.find(cena_atual) + 1
-	var tem_proxima: bool = proxima < ordem.size()
-	if tem_proxima:
-		cena_atual = ordem[proxima]
+	var proxima: String = _cena_pronta_a_partir(_ids_das_cenas().find(cena_atual) + 1)
+	if not proxima.is_empty():
+		cena_atual = proxima
 	salvar()
-	return tem_proxima
+	return not proxima.is_empty()
 
 
 func salvar() -> void:
@@ -98,17 +96,9 @@ func salvar() -> void:
 
 # --- Cenas do capítulo ---
 
-func primeira_cena() -> String:
-	var ordem: Array[String] = _ids_das_cenas()
-	return "" if ordem.is_empty() else ordem[0]
-
-
 ## Primeira cena do capítulo que já tem conteúdo ("" se nenhuma tiver).
 func primeira_cena_pronta() -> String:
-	for id: String in _ids_das_cenas():
-		if cena_pronta(id):
-			return id
-	return ""
+	return _cena_pronta_a_partir(0)
 
 
 func dados_da_cena(id: String) -> Dictionary:
@@ -126,10 +116,13 @@ func cena_pronta(id: String) -> bool:
 
 # --- Navegação ---
 
-## Devolve false se a cena atual ainda não tem conteúdo.
+## Se a cena atual ainda não tem conteúdo, abre a próxima que tiver.
+## Devolve false se não houver nenhuma.
 func abrir_cena_atual() -> bool:
-	if not cena_pronta(cena_atual):
+	var id: String = _cena_pronta_a_partir(maxi(0, _ids_das_cenas().find(cena_atual)))
+	if id.is_empty():
 		return false
+	cena_atual = id
 	salvar()
 	_trocar_tela(TELA_BUSCA)
 	return true
@@ -154,6 +147,14 @@ func _ids_das_cenas() -> Array[String]:
 	for cena: Dictionary in _cenas_do_capitulo():
 		ids.append(str(cena["id"]))
 	return ids
+
+
+## Cenas sem objetos no JSON são puladas enquanto o conteúdo delas não chega.
+func _cena_pronta_a_partir(indice: int) -> String:
+	for id: String in _ids_das_cenas().slice(indice):
+		if cena_pronta(id):
+			return id
+	return ""
 
 
 func _carregar_save() -> void:
