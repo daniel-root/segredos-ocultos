@@ -11,6 +11,7 @@ const EFEITOS: Dictionary = {
 	"dica": preload("res://assets/audio/dica.wav"),
 	"vitoria": preload("res://assets/audio/vitoria.wav"),
 	"derrota": preload("res://assets/audio/derrota.wav"),
+	"pow": preload("res://assets/audio/pow.wav"),
 }
 
 var _musica: AudioStreamPlayer = null

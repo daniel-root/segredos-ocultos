@@ -1,0 +1,15 @@
+{
+  "id": "varanda",
+  "nome": "Varanda",
+  "fundo": "res://assets/cenarios/varanda.webp",
+  "falas": [
+    {
+      "texto": "POW!!",
+      "som": "pow"
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“O que foi isso? Deve ser algo que caiu.”"
+    }
+  ]
+}

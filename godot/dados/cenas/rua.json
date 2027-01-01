@@ -1,0 +1,18 @@
+{
+  "id": "rua",
+  "nome": "Rua",
+  "fundo": "res://assets/cenarios/rua.webp",
+  "falas": [
+    {
+      "texto": "Aldeota, Fortaleza\n6 de outubro de 2020"
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“Que dia longo… Só quero um pouco de paz.”"
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“Lembrei que preciso ir pegar o documento na casa da Babi, vou lá amanhã!”"
+    }
+  ]
+}

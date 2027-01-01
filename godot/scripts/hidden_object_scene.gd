@@ -31,10 +31,7 @@ var _jogando: bool = false
 
 
 func _ready() -> void:
-	# Permite rodar esta cena direto pelo editor (F6), sem passar pelo título.
-	if not GameManager.cena_pronta(GameManager.cena_atual):
-		GameManager.cena_atual = GameManager.primeira_cena_pronta()
-	_dados = GameManager.dados_da_cena(GameManager.cena_atual)
+	_dados = GameManager.dados_para_tela("objetos")
 	get_viewport().size_changed.connect(_centralizar)
 	GameManager.modo_relaxado_mudou.connect(_ao_mudar_modo_relaxado)
 	_hud.dica_pedida.connect(_ao_pedir_dica)

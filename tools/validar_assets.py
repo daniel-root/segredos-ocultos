@@ -16,6 +16,7 @@ except ImportError:
 CENARIO_ESPERADO = (1344, 756)
 BASE_LOGICA = (1280, 720)
 HITBOX_MIN = 88
+TEXTO_MAX = 260  # acima disso a fala fica longa demais para a caixa de diálogo
 SCHEMA = Path(__file__).resolve().parent.parent / "schemas" / "cena_schema.json"
 
 Ret = tuple[float, float, float, float]  # esquerda, topo, direita, base
@@ -104,27 +105,81 @@ def calcular_hitbox(obj: dict, godot: Path) -> Ret:
     return (cx - larg / 2, cy - alt / 2, cx + larg / 2, cy + alt / 2)
 
 
+def checar_falas(cena: str, falas: list[dict], godot: Path) -> list[str]:
+    personagens = json.loads((godot / "dados" / "personagens.json").read_text(encoding="utf-8"))
+    avisos = []
+    for fala in falas:
+        quem, som = fala.get("quem"), fala.get("som")
+        if quem and quem not in personagens:
+            avisos.append(f"[FALA] {cena}: personagem desconhecido: {quem}")
+        if som and not (godot / "assets" / "audio" / f"{som}.wav").exists():
+            avisos.append(f"[FALA] {cena}: som inexistente: {som}")
+        if len(fala["texto"]) > TEXTO_MAX:
+            avisos.append(
+                f"[FALA] {cena}: {len(fala['texto'])} caracteres (máximo {TEXTO_MAX}, "
+                f"divida em duas falas): {fala['texto'][:40]}..."
+            )
+        escolhas = fala.get("escolhas", [])
+        if escolhas and all(e.get("volta") for e in escolhas):
+            avisos.append(f"[FALA] {cena}/{fala['id']}: todas as escolhas voltam à pergunta")
+        for escolha in escolhas:
+            avisos += checar_falas(cena, escolha.get("falas", []), godot)
+    return avisos
+
+
+def checar_finais(caminho: Path, godot: Path) -> list[str]:
+    try:
+        dados = json.loads(caminho.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as erro:
+        return [f"[JSON] {caminho.name}: {erro}"]
+    avisos = []
+    for cena in [dados["escolha"], *dados["finais"]]:
+        avisos += checar_cena(cena, caminho.name, godot)
+    if avisos:
+        return avisos
+    opcoes = {
+        e["id"]
+        for fala in dados["escolha"]["falas"]
+        if fala.get("id") == "final"
+        for e in fala.get("escolhas", [])
+        if not e.get("volta")
+    }
+    finais = {cena["id"] for cena in dados["finais"]}
+    if opcoes != finais:
+        avisos.append(
+            f"[FINAIS] as opções da fala 'final' {sorted(opcoes)} "
+            f"não batem com os finais {sorted(finais)}"
+        )
+    return avisos
+
+
 def checar_cena_json(caminho: Path, godot: Path) -> list[str]:
     try:
         dados = json.loads(caminho.read_text(encoding="utf-8"))
     except (OSError, ValueError) as erro:
         return [f"[JSON] {caminho.name}: {erro}"]
+    return checar_cena(dados, caminho.name, godot)
+
+
+def checar_cena(dados: dict, arquivo: str, godot: Path) -> list[str]:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     avisos = [
-        f"[SCHEMA] {caminho.name}: {erro.json_path}: {erro.message}"
+        f"[SCHEMA] {arquivo}: {erro.json_path}: {erro.message}"
         for erro in Draft202012Validator(schema).iter_errors(dados)
     ]
     if avisos:
         return avisos  # sem o formato certo, as contas abaixo não fazem sentido
 
     cena = dados["id"]
-    objetos, enfeites = dados["objetos"], dados.get("enfeites", [])
+    objetos, enfeites = dados.get("objetos", []), dados.get("enfeites", [])
     recursos = [dados["fundo"]] + [item["sprite"] for item in objetos + enfeites]
     faltando = [r for r in recursos if not caminho_local(r, godot).exists()]
     if faltando:
         return [f"[ARQUIVO] {cena}: não existe {r}" for r in faltando]
     ids = [item["id"] for item in objetos + enfeites]
     avisos += [f"[ID] {cena}: id repetido: {i}" for i in sorted(set(ids)) if ids.count(i) > 1]
+
+    avisos += checar_falas(cena, dados.get("falas", []), godot)
 
     hitboxes = [(obj["id"], calcular_hitbox(obj, godot)) for obj in objetos]
     for n, (id_obj, ret) in enumerate(hitboxes):
@@ -160,6 +215,7 @@ def main() -> None:
     cenas = args.json
     if cenas is None:
         cenas = sorted((args.godot / "dados" / "cenas").glob("*.json"))
+        avisos.extend(checar_finais(args.godot / "dados" / "finais.json", args.godot))
     for j in cenas:
         avisos.extend(checar_cena_json(j, args.godot))
 

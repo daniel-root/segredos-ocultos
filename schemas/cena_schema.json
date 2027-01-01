@@ -1,31 +1,75 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Cena de busca - Segredos Ocultos",
-  "description": "Formato de godot/dados/cenas/*.json. Coordenadas na base 1280x720. A ordem das cenas e o momento da escolha dos finais ficam só em godot/dados/capitulo_01.json.",
+  "title": "Cena - Segredos Ocultos",
+  "description": "Formato de godot/dados/cenas/*.json e das cenas dentro de godot/dados/finais.json. Uma cena é de busca (objetos) ou narrativa (falas). Coordenadas na base 1280x720. A ordem das cenas e o momento da escolha dos finais ficam só em godot/dados/capitulo_01.json.",
   "type": "object",
-  "required": ["id", "nome", "fundo", "objetos"],
+  "required": [
+    "id",
+    "nome",
+    "fundo"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "objetos"
+      ]
+    },
+    {
+      "required": [
+        "falas"
+      ]
+    }
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "#/$defs/id" },
-    "nome": { "type": "string", "minLength": 1 },
-    "fundo": { "$ref": "#/$defs/recurso" },
-    "fala_abertura": { "type": ["string", "null"] },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fundo": {
+      "$ref": "#/$defs/recurso"
+    },
+    "fala_abertura": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "status_arte": {
       "description": "Controle da equipe de arte. O jogo ignora.",
       "type": "string",
-      "enum": ["provisorio", "repintar", "final"]
+      "enum": [
+        "provisorio",
+        "repintar",
+        "final"
+      ]
     },
     "enfeites": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "sprite", "caixa"],
+        "required": [
+          "id",
+          "sprite",
+          "caixa"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "#/$defs/id" },
-          "sprite": { "$ref": "#/$defs/recurso" },
-          "caixa": { "$ref": "#/$defs/retangulo" },
-          "perspectiva": { "$ref": "#/$defs/perspectiva" },
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "sprite": {
+            "$ref": "#/$defs/recurso"
+          },
+          "caixa": {
+            "$ref": "#/$defs/retangulo"
+          },
+          "perspectiva": {
+            "$ref": "#/$defs/perspectiva"
+          },
           "neutro": {
             "description": "true: o clique não é punido (sem som de erro, sem quebrar combo, sem contar erro).",
             "type": "boolean",
@@ -33,7 +77,10 @@
           },
           "fala": {
             "description": "Fala curta de Ana Paula ao tocar em um enfeite neutro.",
-            "type": ["string", "null"]
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }
@@ -43,44 +90,161 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "nome", "sprite", "caixa"],
+        "required": [
+          "id",
+          "nome",
+          "sprite",
+          "caixa"
+        ],
         "additionalProperties": false,
         "properties": {
-          "id": { "$ref": "#/$defs/id" },
-          "nome": { "type": "string", "minLength": 1 },
-          "sprite": { "$ref": "#/$defs/recurso" },
-          "caixa": { "$ref": "#/$defs/retangulo" },
-          "perspectiva": { "$ref": "#/$defs/perspectiva" },
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sprite": {
+            "$ref": "#/$defs/recurso"
+          },
+          "caixa": {
+            "$ref": "#/$defs/retangulo"
+          },
+          "perspectiva": {
+            "$ref": "#/$defs/perspectiva"
+          },
           "hitbox": {
             "description": "Opcional. Sem ela, o jogo usa o contorno do sprite ampliado até 88x88.",
-            "anyOf": [{ "$ref": "#/$defs/retangulo" }, { "type": "null" }]
+            "anyOf": [
+              {
+                "$ref": "#/$defs/retangulo"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
-          "pista": { "type": ["string", "null"] }
+          "pista": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       }
+    },
+    "falas": {
+      "$ref": "#/$defs/falas"
     }
   },
   "$defs": {
-    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
-    "recurso": { "type": "string", "pattern": "^res://" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "recurso": {
+      "type": "string",
+      "pattern": "^res://"
+    },
     "retangulo": {
       "description": "[x, y, largura, altura]",
       "type": "array",
       "prefixItems": [
-        { "type": "number" },
-        { "type": "number" },
-        { "type": "number", "exclusiveMinimum": 0 },
-        { "type": "number", "exclusiveMinimum": 0 }
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
       ],
       "minItems": 4,
       "maxItems": 4
     },
     "perspectiva": {
       "description": "[a, b, c, d], igual ao matrix(a, b, c, d, 0, 0) do CSS.",
-      "type": ["array", "null"],
-      "items": { "type": "number" },
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number"
+      },
       "minItems": 4,
       "maxItems": 4
+    },
+    "falas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "texto"
+        ],
+        "additionalProperties": false,
+        "dependentRequired": {
+          "escolhas": [
+            "id"
+          ]
+        },
+        "properties": {
+          "id": {
+            "description": "Obrigatório quando há escolhas: identifica a resposta no save.",
+            "$ref": "#/$defs/id"
+          },
+          "quem": {
+            "description": "Id em godot/dados/personagens.json. Sem ele, a fala é narração.",
+            "$ref": "#/$defs/id"
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1
+          },
+          "som": {
+            "description": "Nome de um efeito do AudioManager.",
+            "$ref": "#/$defs/id"
+          },
+          "escolhas": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "texto"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/id"
+                },
+                "texto": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "falas": {
+                  "description": "Falas que tocam depois desta escolha.",
+                  "$ref": "#/$defs/falas"
+                },
+                "volta": {
+                  "description": "true: repete a pergunta depois das falas e não grava resposta.",
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

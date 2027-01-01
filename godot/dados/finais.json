@@ -1,6 +1,46 @@
 {
+  "escolha": {
+    "id": "escolha_final",
+    "nome": "Escolha final",
+    "fundo": "res://assets/cenarios/fundo_investigacao.webp",
+    "falas": [
+      {
+        "id": "final",
+        "quem": "ana_paula",
+        "texto": "[Texto provisório] O que fazer com o que encontrei aqui?",
+        "escolhas": [
+          {
+            "id": "final_a",
+            "texto": "[Texto provisório] Opção que leva ao final A"
+          },
+          {
+            "id": "final_b",
+            "texto": "[Texto provisório] Opção que leva ao final B"
+          }
+        ]
+      }
+    ]
+  },
   "finais": [
-    { "id": "final_a", "titulo": null, "texto": null, "condicao": null, "fundo": "res://assets/cenarios/floresta.jpg" },
-    { "id": "final_b", "titulo": null, "texto": null, "condicao": null, "fundo": "res://assets/cenarios/floresta.jpg" }
+    {
+      "id": "final_a",
+      "nome": "[Texto provisório] Final A",
+      "fundo": "res://assets/cenarios/floresta.jpg",
+      "falas": [
+        {
+          "texto": "[Texto provisório] Desfecho do final A e gancho para a primeira lenda."
+        }
+      ]
+    },
+    {
+      "id": "final_b",
+      "nome": "[Texto provisório] Final B",
+      "fundo": "res://assets/cenarios/floresta.jpg",
+      "falas": [
+        {
+          "texto": "[Texto provisório] Desfecho do final B e gancho para a primeira lenda."
+        }
+      ]
+    }
   ]
 }

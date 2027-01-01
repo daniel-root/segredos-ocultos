@@ -3,6 +3,7 @@ extends RefCounted
 
 const CAMINHO_TEXTOS: String = "res://dados/textos/pt_br.json"
 const CAMINHO_REGRAS: String = "res://dados/regras.json"
+const CAMINHO_PERSONAGENS: String = "res://dados/personagens.json"
 
 static var _cache: Dictionary = {}
 
@@ -28,6 +29,17 @@ static func texto(chave: String, valores: Dictionary = {}) -> String:
 static func texto_opcional(dados: Dictionary, campo: String) -> String:
 	var valor: Variant = dados.get(campo)
 	return "" if valor == null else str(valor)
+
+
+## Nome e retrato de um personagem. Id vazio (narração) devolve {}.
+static func personagem(id: String) -> Dictionary:
+	if id.is_empty():
+		return {}
+	var personagens: Dictionary = carregar_json(CAMINHO_PERSONAGENS)
+	if not personagens.has(id):
+		push_error("Personagem ausente: %s" % id)
+		return {}
+	return personagens[id]
 
 
 ## Valor numérico de dados/regras.json.

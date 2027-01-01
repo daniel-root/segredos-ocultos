@@ -23,5 +23,7 @@
   "vitoria_titulo": "Cena concluída",
   "vitoria_texto": "Pontuação: {pontos}",
   "proxima_cena": "Próxima Cena",
+  "menu": "Menu",
+  "fim_capitulo": "Fim do capítulo\n{final}\nPontuação total: {pontos}",
   "cena_em_producao": "Esta cena ainda está em produção."
 }
