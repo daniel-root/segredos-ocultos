@@ -1,0 +1,8 @@
+{
+  "id": "corredor",
+  "nome": "Corredor",
+  "fundo": "res://assets/cenarios/corredor.webp",
+  "fala_abertura": "“A porta do vizinho está aberta.”",
+  "enfeites": [],
+  "objetos": []
+}

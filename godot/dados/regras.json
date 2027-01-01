@@ -1,0 +1,10 @@
+{
+  "tempo_segundos": 180,
+  "pontos_por_objeto": 100,
+  "combo_por_acerto": 20,
+  "combo_teto_por_cena": 100,
+  "erros_para_penalidade": 3,
+  "penalidade_segundos": 5,
+  "dica_recarga_segundos": 30,
+  "dica_destaque_segundos": 3
+}
