@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cena de busca - Segredos Ocultos",
+  "description": "Formato de godot/dados/cenas/*.json. Coordenadas na base 1280x720. A ordem das cenas e o momento da escolha dos finais ficam só em godot/dados/capitulo_01.json.",
+  "type": "object",
+  "required": ["id", "nome", "fundo", "objetos"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "#/$defs/id" },
+    "nome": { "type": "string", "minLength": 1 },
+    "fundo": { "$ref": "#/$defs/recurso" },
+    "fala_abertura": { "type": ["string", "null"] },
+    "status_arte": {
+      "description": "Controle da equipe de arte. O jogo ignora.",
+      "type": "string",
+      "enum": ["provisorio", "repintar", "final"]
+    },
+    "enfeites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sprite", "caixa"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "sprite": { "$ref": "#/$defs/recurso" },
+          "caixa": { "$ref": "#/$defs/retangulo" },
+          "perspectiva": { "$ref": "#/$defs/perspectiva" },
+          "neutro": {
+            "description": "true: o clique é ignorado (sem som, sem quebrar combo, sem contar erro).",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "objetos": {
+      "description": "Vazio enquanto a cena não tem conteúdo.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nome", "sprite", "caixa"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "nome": { "type": "string", "minLength": 1 },
+          "sprite": { "$ref": "#/$defs/recurso" },
+          "caixa": { "$ref": "#/$defs/retangulo" },
+          "perspectiva": { "$ref": "#/$defs/perspectiva" },
+          "hitbox": {
+            "description": "Opcional. Sem ela, o jogo usa o contorno do sprite ampliado até 88x88.",
+            "anyOf": [{ "$ref": "#/$defs/retangulo" }, { "type": "null" }]
+          },
+          "pista": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "recurso": { "type": "string", "pattern": "^res://" },
+    "retangulo": {
+      "description": "[x, y, largura, altura]",
+      "type": "array",
+      "prefixItems": [
+        { "type": "number" },
+        { "type": "number" },
+        { "type": "number", "exclusiveMinimum": 0 },
+        { "type": "number", "exclusiveMinimum": 0 }
+      ],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "perspectiva": {
+      "description": "[a, b, c, d], igual ao matrix(a, b, c, d, 0, 0) do CSS.",
+      "type": ["array", "null"],
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    }
+  }
+}
