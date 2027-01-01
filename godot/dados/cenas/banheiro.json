@@ -1,0 +1,15 @@
+{
+  "id": "banheiro",
+  "nome": "Banheiro",
+  "fundo": "res://assets/cenarios/banheiro.webp",
+  "falas": [
+    {
+      "quem": "ana_paula",
+      "texto": "“Finalmente em casa, posso descansar.”"
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“Agora só um banho relaxante e um bom vinho.”"
+    }
+  ]
+}
