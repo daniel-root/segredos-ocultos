@@ -10,12 +10,15 @@ const Hud := preload("res://scripts/hud.gd")
 const TAMANHO_CENA: Vector2 = Vector2(1280.0, 720.0)
 const COR_ACERTO: Color = Color(1.0, 0.89, 0.3)
 const COR_ERRO: Color = Color(1.0, 0.42, 0.42)
+const COR_FALA: Color = Color(1.0, 0.96, 0.88)
+const DURACAO_FALA: float = 3.0
 
 var _dados: Dictionary = {}
 var _partida: PartidaBusca = null
 var _objetos: Array[ObjetoEscondido] = []
 var _pistas_achadas: Array[String] = []
 var _id_da_dica: String = ""
+var _fala_na_tela: Label = null
 var _jogando: bool = false
 
 @onready var _mundo: Node2D = $Mundo
@@ -72,8 +75,12 @@ func _unhandled_input(evento: InputEvent) -> void:
 	var objeto: ObjetoEscondido = _objeto_em(local.position)
 	if objeto != null:
 		_acertar(objeto)
-	elif not _em_area_neutra(local.position):
+		return
+	var enfeite: Dictionary = _enfeite_neutro_em(local.position)
+	if enfeite.is_empty():
 		_errar(local.position)
+	else:
+		_comentar(enfeite)
 
 
 # --- Montagem ---
@@ -161,9 +168,10 @@ func _objeto_em(ponto: Vector2) -> ObjetoEscondido:
 	return null
 
 
-## Enfeites com "neutro": true no JSON (ex.: objetos de devoção) ignoram o clique:
-## sem som, sem quebrar o combo e sem contar para a penalidade.
-func _em_area_neutra(ponto: Vector2) -> bool:
+## Enfeites com "neutro": true no JSON (ex.: objetos de devoção) não punem o clique:
+## sem som de erro, sem quebrar o combo e sem contar para a penalidade.
+## Devolve {} quando o ponto não está em nenhum deles.
+func _enfeite_neutro_em(ponto: Vector2) -> Dictionary:
 	for enfeite: Dictionary in _dados.get("enfeites", []):
 		if enfeite.get("neutro") != true:
 			continue
@@ -171,8 +179,19 @@ func _em_area_neutra(ponto: Vector2) -> bool:
 		var caixa: Rect2 = Dados.ler_rect(enfeite["caixa"])
 		var tamanho: Vector2 = caixa.size.max(ObjetoEscondido.HITBOX_MINIMA)
 		if Rect2(caixa.get_center() - tamanho / 2.0, tamanho).has_point(ponto):
-			return true
-	return false
+			return enfeite
+	return {}
+
+
+## Mostra a "fala" opcional do enfeite, sem pausar o jogo. Toques repetidos não a duplicam.
+func _comentar(enfeite: Dictionary) -> void:
+	var fala: String = Dados.texto_opcional(enfeite, "fala")
+	if fala.is_empty() or is_instance_valid(_fala_na_tela):
+		return
+	# Acima do enfeite, para não cobrir nem ele nem os objetos ao lado.
+	var caixa: Rect2 = Dados.ler_rect(enfeite["caixa"])
+	var ponto: Vector2 = Vector2(caixa.get_center().x, caixa.position.y - 35.0)
+	_fala_na_tela = _texto_flutuante(ponto, fala, COR_FALA, DURACAO_FALA)
 
 
 func _acertar(objeto: ObjetoEscondido) -> void:
@@ -246,7 +265,9 @@ func _ao_esgotar_tempo() -> void:
 	])
 
 
-func _texto_flutuante(ponto: Vector2, texto: String, cor: Color) -> void:
+func _texto_flutuante(
+	ponto: Vector2, texto: String, cor: Color, duracao: float = 1.0
+) -> Label:
 	var rotulo: Label = Label.new()
 	rotulo.text = texto
 	rotulo.add_theme_font_size_override("font_size", 34)
@@ -259,6 +280,8 @@ func _texto_flutuante(ponto: Vector2, texto: String, cor: Color) -> void:
 	var origem: Vector2 = ponto - rotulo.get_minimum_size() / 2.0
 	rotulo.position = origem.clamp(Vector2(0.0, 50.0), limite)
 	var animacao: Tween = rotulo.create_tween()
-	animacao.tween_property(rotulo, "position:y", rotulo.position.y - 50.0, 1.0)
-	animacao.parallel().tween_property(rotulo, "modulate:a", 0.0, 1.0).set_trans(Tween.TRANS_QUAD)
+	animacao.tween_property(rotulo, "position:y", rotulo.position.y - 50.0, duracao)
+	var sumir: PropertyTweener = animacao.parallel().tween_property(rotulo, "modulate:a", 0.0, duracao)
+	sumir.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	animacao.tween_callback(rotulo.queue_free)
+	return rotulo

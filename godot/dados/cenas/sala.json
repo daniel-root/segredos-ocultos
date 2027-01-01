@@ -4,7 +4,7 @@
   "fundo": "res://assets/cenarios/fundo_investigacao.webp",
   "fala_abertura": "“O que aconteceu aqui…”",
   "enfeites": [
-    { "id": "exu", "sprite": "res://assets/objetos/exu.png", "caixa": [574.8, 287.6, 35.7, 68.7], "neutro": true }
+    { "id": "exu", "sprite": "res://assets/objetos/exu.png", "caixa": [574.8, 287.6, 35.7, 68.7], "neutro": true, "fala": "“Isso é da fé da casa. Melhor não mexer.”" }
   ],
   "objetos": [
     { "id": "cadaver", "nome": "Cadáver", "sprite": "res://assets/objetos/cadaver.png", "caixa": [476.6, 496.7, 350.0, 124.7], "hitbox": [477, 505, 345, 116], "pista": "“É o Lucas. Alguém esteve aqui antes de mim.”" },

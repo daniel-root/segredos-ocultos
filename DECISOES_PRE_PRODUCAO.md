@@ -61,7 +61,7 @@
 - **Tempo:** 180 s por cena no Modo Padrão.
 - **Modo Relaxado:** sem cronômetro e sem penalidade de tempo. Opção no menu.
 - **Penalidade:** após **3 cliques errados seguidos**, -5 s no cronômetro. Clique fora de um objeto conta como erro, exceto em área neutra. O contador zera a cada acerto. Mostrar o aviso "-5 s" na tela.
-- **Área neutra:** enfeites sagrados ou sensíveis (hoje, o `exu` da Sala) ignoram o clique: sem som de erro, sem quebrar o combo e sem contar para a penalidade. No JSON da cena, o enfeite leva `"neutro": true`. A área segue o mínimo de 88×88 px, e um objeto de busca próximo tem prioridade.
+- **Área neutra:** enfeites sagrados ou sensíveis (hoje, o `exu` da Sala) não punem o clique: sem som de erro, sem quebrar o combo e sem contar para a penalidade. O toque mostra uma fala curta de Ana Paula, sem pausar o jogo. No JSON da cena, o enfeite leva `"neutro": true` e `"fala"`. A área segue o mínimo de 88×88 px, e um objeto de busca próximo tem prioridade.
 - **Pontuação:** +100 por objeto encontrado.
 - **Combo:** a partir do 2º acerto seguido, +20 por acerto, com teto de +100 de combo por cena.
 - **Dica:** cooldown de 30 s, contado a partir do toque. Ao tocar, destaca a **área** do próximo item pendente por 3 s, sem revelar o objeto exato.
@@ -148,7 +148,7 @@
 4. **Bônus de tempo restante:** removido no MVP.
 5. **Dica:** destaca só a área por 3 s, com cooldown de 30 s.
 6. **`floresta.jpg`:** tela final rápida de gancho, conectando o caso de Fortaleza à primeira lenda.
-7. **Toque no `exu`:** área neutra, sem penalidade. A regra vale para outros enfeites marcados com `"neutro": true`.
+7. **Toque no `exu`:** área neutra, sem penalidade, com a fala “Isso é da fé da casa. Melhor não mexer.” A regra vale para outros enfeites marcados com `"neutro": true`.
 8. **Engine:** Godot 4.8 stable, versão travada do MVP.
 9. **Originais lossless:** não bloqueiam o MVP técnico. Importar os `.webp` atuais e substituir depois, mantendo os nomes.
 10. **Ordem das buscas:** Cozinha → Corredor → Sala de Lucas.

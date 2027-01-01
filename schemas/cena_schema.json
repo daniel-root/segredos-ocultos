@@ -27,9 +27,13 @@
           "caixa": { "$ref": "#/$defs/retangulo" },
           "perspectiva": { "$ref": "#/$defs/perspectiva" },
           "neutro": {
-            "description": "true: o clique é ignorado (sem som, sem quebrar combo, sem contar erro).",
+            "description": "true: o clique não é punido (sem som de erro, sem quebrar combo, sem contar erro).",
             "type": "boolean",
             "default": false
+          },
+          "fala": {
+            "description": "Fala curta de Ana Paula ao tocar em um enfeite neutro.",
+            "type": ["string", "null"]
           }
         }
       }
