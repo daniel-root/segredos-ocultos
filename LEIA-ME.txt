@@ -1,0 +1,16 @@
+SEGREDOS OCULTOS - fase 1
+
+Para jogar: dê dois cliques em index.html (abre no navegador).
+
+Onde mexer:
+- Falas e ordem das cenas: lista CENAS, no começo de jogo.js
+- Objetos, posições e pistas: lista OBJETOS, em jogo.js
+- Tempo e número de dicas: TEMPO e DICAS, em jogo.js
+- Peças do Figma: lista ARTE, em jogo.js
+- Desenhos provisórios (cadáver, livro, papéis): desenhos.js
+- Imagens: pasta assets
+
+Mala: guarda os objetos que têm o campo "pista" na lista OBJETOS.
+Cenários da rua e da casa: cenarios.js
+Tamanho e posição da Ana Paula: lista PAULA, em jogo.js
+Sons: sons.js (o botão 🔊 no canto liga e desliga)
