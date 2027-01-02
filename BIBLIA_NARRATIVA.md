@@ -43,10 +43,10 @@ Horários aproximados. Estão na ordem em que os fatos realmente aconteceram, e 
 | 23h30 | Cláudio e Amaro sobem pela escada. O carro de Amaro fica na rua. | Escada | Cláudio, Amaro |
 | 23h38 | Lucas tenta sair pela porta na direção do apartamento de Ana Paula. A corrente de segurança arranca do batente. | Batente da porta | Lucas, Cláudio, Amaro |
 | 23h40 | O vaso da sala cai. Começa a luta. **Ana Paula ouve da varanda.** **[ESTABELECIDO]:** POW da Varanda. | Sala de Lucas / Varanda | Lucas, Cláudio |
-| 23h41–23h44 | Lucas é alcançado no batente. O fio de contas que ele usava se rompe. Cláudio o estrangula com o antebraço. Óbito por volta de 23h44. | Batente da porta | Cláudio |
+| 23h41–23h44 | Lucas é alcançado no batente. O fio de contas que ele usava se rompe. Cláudio o estrangula com o antebraço. Óbito por volta de 23h44. Na luta, o corpo bate na parede compartilhada e racha o azulejo da cozinha de Ana Paula (ver §14). | Batente da porta | Cláudio |
 | 23h44–23h46 | Cláudio arrasta o corpo para o centro da sala, onde Robson quer a encenação. O sal que Lucas havia espalhado no batente é quebrado pelos pés. | Corredor → Sala | Cláudio |
-| **23h47** | O corpo bate na estante e o relógio da parede cai, parando às 23h47. **Ana Paula ouve da cozinha.** **[ESTABELECIDO]:** BOOM da Cozinha. O rádio de pilha começa a chiar (sinal ambíguo; ver §9). | Sala / Cozinha | Cláudio |
-| 23h50 | Robson chega com um balde de barro vermelho retirado da clareira e as sete velas compradas de manhã. Acende as velas às pressas, porque Cláudio quer sair. Monta as folhas de símbolos. Passa barro na fenda do azulejo. | Sala | Robson |
+| **23h47** | O corpo bate na estante e o relógio da parede cai, parando às 23h47. **Ana Paula ouve da cozinha.** **[ESTABELECIDO]:** BOOM da Cozinha. O rádio de pilha começa a chiar (sinal ambíguo; ver §9). O impacto agrava a rachadura do azulejo da cozinha de Ana Paula. | Sala / Cozinha | Cláudio |
+| 23h50 | Robson chega com um balde de barro vermelho retirado da clareira e as sete velas compradas de manhã. Acende as velas às pressas, porque Cláudio quer sair. Monta as folhas de símbolos. Não entra no apartamento de Ana Paula. | Sala | Robson |
 | 23h55 | Cláudio espera no corredor e fuma um cachimbo comum. | Corredor | Cláudio |
 | 00h00 | Cláudio faz a trilha de pegadas descalças com barro, da porta até a escada, e calça os sapatos no patamar. Robson mandou fazer "igual aos outros casos". | Corredor / Escada | Cláudio |
 | 00h03 | Amaro deixa a sacola do mercado (com o recibo das velas) e o chapéu de palha ao lado da porta, ao fugir. | Corredor | Amaro |
@@ -55,6 +55,8 @@ Horários aproximados. Estão na ordem em que os fatos realmente aconteceram, e 
 | 23h47–00h15 | Ana Paula fica na cozinha por cerca de 28 minutos. Hesita, depois pega a lanterna, as luvas e o distintivo. **Esse intervalo é a culpa subjetiva dela.** | Cozinha | Ana Paula |
 | ≈00h20 | Ana Paula sai ao corredor. Encontra o envelope sob a sua porta, a porta de Lucas aberta, a sacola, o chapéu, o cachimbo ainda morno e a pegada. Ela percebe que alguém esteve ali minutos antes. | Corredor | Ana Paula |
 | ≈00h30 | Ana Paula entra na sala. **[ESTABELECIDO]:** cena de busca da Sala. | Sala | Ana Paula |
+
+**Barro vermelho (decisão de 2027-01-02):** Robson não entra no apartamento de Ana Paula, e não há barro na cozinha dela. O primeiro barro vermelho investigável aparece no Corredor (pegada, 00h00) e na Sala (barro trazido de fora, sobre a terra do vaso). A origem do barro fica reservada ao Cap. 2.
 
 **Distância de Ana Paula até a morte:** o batente de Lucas fica a cerca de dois metros da porta dela. O corpo de Lucas bateu na parede compartilhada, na altura do azulejo rachado (ver §14). **[APROVADO]**
 
@@ -406,7 +408,7 @@ Nos dois caminhos, o Cap. 2 se passa no Riacho Vermelho e envolve Cleide, Amaro 
 | **Causa da morte** | Faca sem sangue, fio rompido, sal quebrado, corpo no batente | Laudo (se Laudo) revela asfixia. Jandira fala da morte sem ferida. | Confirmado no processo | Asfixia mecânica por estrangulamento |
 | **A pegada descalça** | Pé de barro voltado para a escada | Pegada real, com calcanhar invertido, na mata | Confirmação | A do corredor é falsa. Feita por Cláudio. |
 | **Os desaparecidos** | Recortes de gente sumida, datas circuladas | Raimundo na clareira B, Severina viva | Cleide encerra o caso | Mortos pela empresa, e perdidos na mata |
-| **O barro vermelho** | Azulejo com barro na fenda, barro no vaso (que não é dele) | Mesma argila na clareira B | Prova técnica | Vem da clareira B, onde os corpos foram enterrados |
+| **O barro vermelho** | Pegada de barro no Corredor e barro trazido de fora sobre a terra do vaso, na Sala. Nada de barro na cozinha de Ana Paula | Mesma argila na clareira B | Prova técnica | Vem da clareira B, onde os corpos foram enterrados |
 | **As encenações** | Velas acesas às pressas, símbolos | Jandira reconhece a falsificação | Robson exposto | Falsificação de Robson, sem ligação com tradições reais |
 | **O título de 1962** | Pedido de Lucas a Ana, "documento" da Rua | Babi entrega o título | Usado como prova | A escritura da empresa é falsa |
 | **Lucas e a mata** | Fio de contas (no corredor) | Babi conta o "menino da mata" | Promessa revelada | Compromisso da infância, com a avó |
@@ -420,30 +422,30 @@ Nos dois caminhos, o Cap. 2 se passa no Riacho Vermelho e envolve Cleide, Amaro 
 
 | Cena | Objeto | Pista atual (JSON) | Verdade |
 | :--- | :--- | :--- | :--- |
-| Cozinha | Celular | "Mensagem do Lucas, não lida: 'Tu tá em casa?'" | Lucas, 23h20 |
+| Cozinha | Celular | "Lucas, às 23h20… ‘Tu tá em casa?’ Como é que eu não vi isso?" | Lucas, 23h20 |
 | Cozinha | Lanterna | "Pilha nova..." | Da própria Ana |
 | Cozinha | Distintivo | "De folga ou não, continuo sendo perita." | Da própria Ana |
 | Cozinha | Luvas | "Se for o que eu tô pensando..." | Hábito de perita |
 | Cozinha | Chave reserva | "A chave que o Lucas deixou comigo..." | Dada em 1º de outubro |
-| Cozinha | Caneca quebrada | "Caiu sozinha..." | Vibração do estrondo de 23h47 |
+| Cozinha | Caneca quebrada | "A caneca caiu com aquele estrondo. A parede chegou a tremer." | Vibração do estrondo de 23h47 |
 | Cozinha | Rádio de pilha | "Desliguei isso cedo. Por que tá chiando?" | Sinal ambíguo da entidade |
-| Cozinha | Azulejo rachado | "Rachou do lado que dá pro apartamento dele..." | Impacto do corpo às 23h44; barro passado por Robson |
+| Cozinha | Azulejo rachado | "Essa rachadura não tava aqui. É bem na parede que dá pro apartamento do Lucas." | Rachadura do confronto na parede compartilhada (23h41–23h44), agravada pelo BOOM das 23h47. Sem barro: Robson não entra no apartamento de Ana Paula |
 | Corredor | Pegada de barro | "Pé descalço, barro vermelho. No quinto andar?" | Falsa, de Cláudio. Leva à escada. |
-| Corredor | Pega-ladrão | "Arrancado de dentro pra fora..." | Lucas tentou fugir às 23h38 |
-| Corredor | Sal grosso | "Ele fez uma linha na porta..." | Hábito de Lucas, quebrado pelos invasores |
+| Corredor | Pega-ladrão | "Arrancado de dentro pra fora. Alguém tentou sair à força." | Lucas tentou fugir às 23h38 |
+| Corredor | Sal grosso | "Uma linha de sal na porta… bem aqui, ó. Tá toda pisada." | Hábito de Lucas, quebrado pelos invasores |
 | Corredor | Fio de contas | "Isso é proteção. E arrebentou." | Fio da infância de Lucas, rompido no estrangulamento |
-| Corredor | Sacola | "Recibo de hoje cedo: sete velas." | Amaro, 6 de outubro |
+| Corredor | Sacola | "Recibo de 6 de outubro, de manhã. Sete velas." | Amaro, 6 de outubro |
 | Corredor | Chapéu | "Não é do Lucas..." | Amaro |
 | Corredor | Cachimbo | "Ainda morno..." | Cláudio, que saiu minutos antes. Piteira com DNA. |
 | Corredor | Envelope | "Meu nome, na letra dele..." | Lucas, 23h25 |
 | Sala | Cadáver | "É o Lucas..." | Morto por asfixia |
-| Sala | Símbolos | "Que símbolo é esse?..." | Folhas copiadas de sites de esoterismo, montadas por Robson |
-| Sala | Velas | "Velas em roda..." | Sete velas de supermercado, acesas às 23h50 |
+| Sala | Símbolos | "Esses desenhos nas folhas… Parece que alguém copiou de algum lugar." | Folhas copiadas de sites de esoterismo, montadas por Robson |
+| Sala | Velas | "Sete velas vermelhas… A mesma quantidade daquele recibo." | Sete velas de supermercado, acesas às 23h50 |
 | Sala | Papéis | "Recortes de gente sumida..." | Dossiê de Lucas. **[APROVADO]** Inclui o cartão de Mãe Jandira, sem texto. |
 | Sala | Livro | "Livro de encantarias..." | Estudo de folclore de Lucas. Obra pública, sem ligação com religião. |
-| Sala | Faca | "Nem uma gota de sangue..." | Pega para se defender, não usada |
+| Sala | Faca | "Nem uma gota de sangue na lâmina… Lucas, tu tentou te defender?" | Pega para se defender, não usada |
 | Sala | Relógio | "Parado às 23h47..." | Queda no estrondo |
-| Sala | Vaso | "Essa terra escura é do vaso..." | Caiu às 23h40, no início da luta |
+| Sala | Vaso | "Foi esse vaso que eu ouvi cair? A terra é escura… e esse barro vermelho veio de onde?" | Terra do vaso, que caiu às 23h40 no início da luta. O barro vermelho sobre ela foi trazido de fora (23h50). Permite distinguir as duas coisas |
 
 **Ajustes propostos ao Cap. 1 (não implementados):**
 - Papéis: incluir o cartão de Mãe Jandira, sem texto de pista. **[APROVADO]**
@@ -516,3 +518,5 @@ Propostas de estado para o save e para a ramificação do Cap. 2. Não implement
 - **`godot/dados/cenas/sala.json`:** pista de Papéis pode receber o cartão de Jandira, sem texto. **[PENDENTE de P7]**
 - **Arte:** repintura do cachimbo (P6).
 - **`ARTE_CAP1.md`:** a atribuição do cachimbo deve ser alterada, se P6 for aprovada.
+- **`godot/dados/cenas/passagem_cozinha.json`:** passagem de tempo entre a busca da Cozinha e o Corredor. Cena narrativa, sem pistas nem pontos. **[IMPLEMENTADO em feat/passagem-tempo-cozinha, não mesclado]**
+- **Arte do azulejo:** o sprite atual comunica a rachadura e não precisa de repintura. Sem arte nova. **[DECIDIDO em 2027-01-02]**

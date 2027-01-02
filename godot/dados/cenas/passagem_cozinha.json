@@ -1,0 +1,29 @@
+{
+  "id": "passagem_cozinha",
+  "nome": "Cozinha de Ana Paula",
+  "fundo": "res://assets/cenarios/cozinha.webp",
+  "falas": [
+    {
+      "texto": "Ana Paula olha para o celular."
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“Já passou da meia-noite?”"
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“Eu fiquei esse tempo todo aqui…”"
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“Lucas, por favor… atende.”"
+    },
+    {
+      "texto": "Nenhuma resposta."
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“Chega de esperar. Vou lá ver com meus próprios olhos.”"
+    }
+  ]
+}
