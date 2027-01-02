@@ -160,9 +160,10 @@ func _sair_para_menu() -> void:
 
 # --- Caderno de Pistas ---
 
-func abrir_caderno(pistas: Array[Dictionary]) -> void:
+func abrir_caderno(conteudo: Dictionary) -> void:
 	if not _aviso.visible and not _pausa.visible:
-		_caderno.abrir(pistas)
+		_caderno.abrir(conteudo)
+
 
 ## No celular, afasta os botões laterais do entalhe da câmera.
 func _respeitar_area_segura() -> void:

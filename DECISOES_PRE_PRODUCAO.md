@@ -67,6 +67,8 @@
 - **Dica:** cooldown de 30 s, contado a partir do toque. Ao tocar, destaca a **área** do próximo item pendente por 3 s, sem revelar o objeto exato.
 - **Lista de itens:** faixa ou lista lateral com miniatura de cada objeto. Item achado fica riscado ou esmaecido.
 - **Fim de cena:** todos os objetos encontrados.
+- **Caderno (aprovado em 2027-01-02):** os 24 objetos do Capítulo 1 formam 13 anotações: 3 na Cozinha, 6 no Corredor e 4 na Sala. Sete delas juntam dois objetos: o primeiro cria uma anotação em aberto, e o segundo a completa no mesmo lugar, em qualquer ordem. Lanterna, distintivo, luvas e chave reserva pontuam e contam para a cena, mas não geram anotação. Completar anotações não encerra a busca. Textos e relações ficam em `godot/dados/caderno_01.json`.
+- **Save:** guarda os 24 objetos (`cena/objeto`), nunca as anotações, que são recalculadas. Não renomear o `id` de um objeto já publicado: ele sumiria dos saves antigos.
 - **Falha:** tempo esgotado. O botão "Tentar novamente" reinicia só a cena atual.
 - **Bônus de tempo restante:** removido no MVP. Mantém a pontuação clara e não pune quem joga no Modo Relaxado.
 

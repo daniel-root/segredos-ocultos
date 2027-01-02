@@ -41,15 +41,21 @@
         },
         {
           "quem": "ana_paula",
-          "texto": "A perícia chegou antes do sol. Levaram o corpo, as velas, os papéis e o fio de contas. Assinei cada item da lista."
+          "expressao": "abalada",
+          "texto": "A perícia chegou antes do sol. Levaram o corpo, as velas, os papéis, o fio de contas e o envelope. Assinei cada item da lista."
         },
         {
           "quem": "ana_paula",
-          "texto": "O delegado da região assumiu o caso naquela mesma manhã. Seis dias depois, o laudo saiu: “causa indeterminada”."
+          "texto": "O delegado da região assumiu o caso naquela mesma manhã."
         },
         {
           "quem": "ana_paula",
-          "texto": "Três dias depois, o envelope que Lucas deixou para mim sumiu do cofre de evidências. Ninguém soube explicar. Ninguém pareceu querer."
+          "expressao": "atenta",
+          "texto": "Três dias depois daquela madrugada, o envelope que Lucas deixou pra mim desapareceu do cofre de evidências. Ninguém soube explicar. Ninguém pareceu querer."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "No sexto dia, saiu o laudo: “causa indeterminada”."
         },
         {
           "quem": "ana_paula",
@@ -71,7 +77,17 @@
       "falas": [
         {
           "quem": "ana_paula",
-          "texto": "Não chamei ninguém. Peguei o fio e o envelope e pedi um carro pelo celular, sem olhar para onde ele me levava."
+          "texto": "Não chamei ninguém. Peguei o fio e o envelope."
+        },
+        {
+          "quem": "ana_paula",
+          "expressao": "atenta",
+          "texto": "Lembrei do cartão no meio dos papéis do Lucas. Era o mesmo nome da carta."
+        },
+        {
+          "quem": "ana_paula",
+          "expressao": "determinada",
+          "texto": "Pedi um carro pro endereço escrito atrás do cartão."
         },
         {
           "quem": "ana_paula",

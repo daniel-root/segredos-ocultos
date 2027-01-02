@@ -1,0 +1,206 @@
+{
+  "versao": 1,
+  "capitulo": "capitulo_01",
+  "somente_busca": [
+    "cozinha/lanterna",
+    "cozinha/distintivo",
+    "cozinha/luvas",
+    "cozinha/chave"
+  ],
+  "anotacoes": [
+    {
+      "id": "N01",
+      "cena": "cozinha",
+      "titulo": "Última mensagem de Lucas",
+      "fontes": [
+        "cozinha/celular"
+      ],
+      "texto": "O Lucas me escreveu às 23h20. “Tu tá em casa?” Só vi a mensagem depois do estrondo."
+    },
+    {
+      "id": "N02",
+      "cena": "cozinha",
+      "titulo": "O estrondo",
+      "fontes": [
+        "cozinha/caneca",
+        "cozinha/azulejo"
+      ],
+      "parciais": {
+        "cozinha/caneca": {
+          "titulo": "Caneca quebrada",
+          "texto": "A caneca caiu quando ouvi o estrondo. Senti a parede tremer."
+        },
+        "cozinha/azulejo": {
+          "titulo": "Azulejo rachado",
+          "texto": "Apareceu uma rachadura na parede que dá pro apartamento do Lucas."
+        }
+      },
+      "texto": "A caneca caiu com o estrondo. Agora tem uma rachadura na parede que dá pro apartamento do Lucas. O que bateu do outro lado?"
+    },
+    {
+      "id": "N03",
+      "cena": "cozinha",
+      "titulo": "Interferência inexplicável",
+      "fontes": [
+        "cozinha/radio"
+      ],
+      "texto": "Eu tinha desligado o rádio de pilha. Depois do estrondo, ele começou a chiar. Como é que isso aconteceu?"
+    },
+    {
+      "id": "N04",
+      "cena": "corredor",
+      "titulo": "Barro vermelho",
+      "fontes": [
+        "corredor/pegada"
+      ],
+      "texto": "Uma pegada descalça, de barro vermelho, no quinto andar. De onde veio esse barro?"
+    },
+    {
+      "id": "N05",
+      "cena": "corredor",
+      "titulo": "Luta na entrada?",
+      "fontes": [
+        "corredor/pega_ladrao",
+        "corredor/sal"
+      ],
+      "parciais": {
+        "corredor/pega_ladrao": {
+          "titulo": "Pega-ladrão arrancado",
+          "texto": "A corrente foi arrancada de dentro pra fora. Alguém tentou sair à força."
+        },
+        "corredor/sal": {
+          "titulo": "Sal grosso rompido",
+          "texto": "A linha de sal na porta está pisada."
+        }
+      },
+      "texto": "A corrente foi arrancada de dentro pra fora. A linha de sal está pisada bem na entrada. Será que houve luta ali?"
+    },
+    {
+      "id": "N06",
+      "cena": "corredor",
+      "titulo": "Proteção rompida",
+      "fontes": [
+        "corredor/fio_de_contas"
+      ],
+      "texto": "O fio de contas arrebentou. Achei as contas junto à porta do Lucas."
+    },
+    {
+      "id": "N07",
+      "cena": "corredor",
+      "titulo": "Compra das sete velas",
+      "fontes": [
+        "corredor/sacola"
+      ],
+      "texto": "No recibo da sacola, uma compra na manhã de 6 de outubro. Sete velas."
+    },
+    {
+      "id": "N08",
+      "cena": "corredor",
+      "titulo": "Presença de terceiros",
+      "fontes": [
+        "corredor/chapeu",
+        "corredor/cachimbo"
+      ],
+      "parciais": {
+        "corredor/chapeu": {
+          "titulo": "Chapéu de palha",
+          "texto": "Nunca vi o Lucas usar chapéu de palha. De quem será?"
+        },
+        "corredor/cachimbo": {
+          "titulo": "Cachimbo",
+          "texto": "O cachimbo ainda estava morno. Quem fumava aqui deve ter saído há pouco."
+        }
+      },
+      "texto": "Um chapéu que nunca vi o Lucas usar e um cachimbo ainda morno. Quem mais esteve aqui esta noite?"
+    },
+    {
+      "id": "N09",
+      "cena": "corredor",
+      "titulo": "Carta de Lucas",
+      "fontes": [
+        "corredor/envelope"
+      ],
+      "texto": "Meu nome no envelope, na letra do Lucas. Encontrei a carta lacrada junto à minha porta."
+    },
+    {
+      "id": "N10",
+      "cena": "sala",
+      "titulo": "O que houve com Lucas?",
+      "fontes": [
+        "sala/cadaver",
+        "sala/faca"
+      ],
+      "parciais": {
+        "sala/cadaver": {
+          "titulo": "Cadáver",
+          "texto": "Encontrei o Lucas no chão, no meio da sala. Ainda custa acreditar."
+        },
+        "sala/faca": {
+          "titulo": "Faca",
+          "texto": "A lâmina está limpa. Não vejo sangue."
+        }
+      },
+      "texto": "O Lucas estava no meio da sala. Na faca, nenhum sinal de sangue. Será que ele chegou a usá-la?"
+    },
+    {
+      "id": "N11",
+      "cena": "sala",
+      "titulo": "Sete velas",
+      "fontes": [
+        "sala/velas",
+        "sala/simbolos"
+      ],
+      "parciais": {
+        "sala/velas": {
+          "titulo": "Velas",
+          "texto": "Sete velas vermelhas em roda. A mesma quantidade do recibo que achei no corredor."
+        },
+        "sala/simbolos": {
+          "titulo": "Símbolos",
+          "texto": "Tem um desenho na parede. Parece copiado de algum lugar."
+        }
+      },
+      "texto": "Sete velas em roda, a mesma quantidade do recibo. E um desenho na parede que parece copiado. Quem preparou isso?"
+    },
+    {
+      "id": "N12",
+      "cena": "sala",
+      "titulo": "Os dois ruídos",
+      "fontes": [
+        "sala/relogio",
+        "sala/vaso"
+      ],
+      "parciais": {
+        "sala/relogio": {
+          "titulo": "Relógio",
+          "texto": "O relógio parou às 23h47. Foi a hora do estrondo que ouvi da cozinha."
+        },
+        "sala/vaso": {
+          "titulo": "Vaso de Planta Caído",
+          "texto": "Será que foi esse vaso que ouvi cair da varanda? A terra dele é escura. O barro vermelho ao lado é diferente."
+        }
+      },
+      "texto": "Da varanda, ouvi o que pode ter sido o vaso caindo. Depois veio o estrondo que ouvi na cozinha, às 23h47, quando o relógio parou. A terra do vaso não explica o barro vermelho."
+    },
+    {
+      "id": "N13",
+      "cena": "sala",
+      "titulo": "O que Lucas pesquisava?",
+      "fontes": [
+        "sala/papeis",
+        "sala/livro"
+      ],
+      "parciais": {
+        "sala/papeis": {
+          "titulo": "Papéis",
+          "texto": "Entre os recortes de desaparecidos, datas circuladas e um cartão. Por que o Lucas guardou tudo junto?"
+        },
+        "sala/livro": {
+          "titulo": "Livro",
+          "texto": "O livro de encantarias tem várias páginas marcadas. O que o Lucas procurava ali?"
+        }
+      },
+      "texto": "Recortes de desaparecidos, datas circuladas, um cartão e um livro de encantarias cheio de marcações. Que ligação o Lucas viu entre essas coisas?"
+    }
+  ]
+}

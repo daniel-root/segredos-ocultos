@@ -30,7 +30,6 @@ Base: `DECISOES_PRE_PRODUCAO.md`. Complemento: `PESQUISA_PRE_PRODUCAO.md`. Em ca
 | Cozinha | | "Deve ser coisa da minha cabeça. Dia cansativo dá nisso." |
 | Cozinha | `BOOM!` | "Minha Oxum! Isso veio aqui do lado. Da casa do Lucas." |
 | Cozinha, antes da busca | | "Tem coisa errada. Vou pegar o que preciso e ver de perto." |
-| Cozinha, depois da busca | | "Pronto. Lucas, aguenta aí que eu tô indo." |
 | Passagem, após a busca | | narração: "Ana Paula olha para o celular." · "Já passou da meia-noite?" · "Eu fiquei esse tempo todo aqui…" · "Lucas, por favor… atende." · narração: "Nenhuma resposta." · "Chega de esperar. Vou lá ver com meus próprios olhos." |
 | Corredor, ao entrar | | "A porta do vizinho está aberta." |
 | Sala, ao entrar | | "O que aconteceu aqui…" |
@@ -50,14 +49,14 @@ O que ela junta para sair, o que o tremor derrubou e o que veio estranho da pare
 
 | # | Nome | Grupo | `pista` | Tamanho na cena (L×A) | Hitbox | Descrição visual | Posição |
 |---|---|---|---|---|---|---|---|
-| 1 | Celular | Levar | "Mensagem do Lucas, não lida: 'Tu tá em casa?'" | 46×55 | 91×91 | Tela acesa em azul | Peitoril da janela, contra o vidro escuro |
+| 1 | Celular | Levar | "Lucas, às 23h20… 'Tu tá em casa?' Como é que eu não vi isso?" | 46×55 | 91×91 | Tela acesa em azul | Peitoril da janela, contra o vidro escuro |
 | 2 | Lanterna | Levar | "Pilha nova. Do jeito que a luz piscou, melhor levar." | 86×38 | 93×91 | Metal amarelo, cabo emborrachado | Bancada, na frente do porta-pão |
 | 3 | Distintivo | Levar | "De folga ou não, continuo sendo perita." | 42×59 | 91×91 | Carteira de couro aberta, brasão genérico | Bancada, encostado na cafeteira |
 | 4 | Luvas de perícia | Levar | "Se for o que eu tô pensando, não encosto em nada sem elas." | 70×40 | 91×91 | Par de luvas azuis de nitrilo | Borda da pia |
 | 5 | Chave reserva | Levar | "A chave que o Lucas deixou comigo. 'Só por garantia', ele disse." | 36×52 | 91×91 | Chave de latão com fita vermelha | Pendurada no puxador do armário |
-| 6 | Caneca quebrada | Tremor | "Caiu sozinha. Aquele estrondo mexeu o prédio todo." | 51×45 | 91×93 | Caneca esmaltada vermelha, com cacos | Piso, ao lado do fogão |
+| 6 | Caneca quebrada | Tremor | "A caneca caiu com aquele estrondo. A parede chegou a tremer." | 51×45 | 91×93 | Caneca esmaltada vermelha, com cacos | Piso, ao lado do fogão |
 | 7 | Rádio de pilha | Sinal | "Desliguei isso cedo. Por que tá chiando?" | 74×87 | 91×91 | Vermelho desbotado, antena reta | Mesa, atrás da fruteira |
-| 8 | Azulejo rachado | Sinal | "Essa rachadura não tava aqui. É bem na parede que dá pro apartamento do Lucas." | 43×45 | 93×91 | Azulejo com rachadura em estrela e miolo escuro. Sem barro | Parede, sob o micro-ondas |
+| 8 | Azulejo rachado | Sinal | "Essa rachadura não tava aqui. É bem na parede que dá pro apartamento do Lucas." | 43×45 | 93×91 | Azulejo creme com uma trinca fina e seca na diagonal, do impacto das 23h47. Sem barro | Parede, sob o micro-ondas |
 
 A chave reserva é narrativa: a porta já está aberta quando ela chega.
 
@@ -68,10 +67,10 @@ Vestígios entre os dois apartamentos.
 | # | Nome | `pista` | Tamanho na cena (L×A) | Hitbox | Descrição visual | Posição |
 |---|---|---|---|---|---|---|
 | 1 | Pegada de barro | "Pé descalço, barro vermelho. No quinto andar?" | 63×34 | 91×93 | Pé em barro vermelho | Piso, na luz da porta aberta |
-| 2 | Pega-ladrão arrancado | "Arrancado de dentro pra fora. Alguém saiu na marra." | 23×70 | 91×91 | Corrente de latão pendurada | Batente da porta aberta |
-| 3 | Sal grosso rompido | "Ele fez uma linha na porta. Alguma coisa passou por cima." | 63×38 | 93×91 | Linha de sal grosso interrompida | Soleira da porta aberta |
+| 2 | Pega-ladrão arrancado | "Arrancado de dentro pra fora. Alguém tentou sair à força." | 23×70 | 91×91 | Corrente de latão pendurada | Batente da porta aberta |
+| 3 | Sal grosso rompido | "Uma linha de sal na porta… bem aqui, ó. Tá toda pisada." | 63×38 | 93×91 | Linha de sal grosso interrompida | Soleira da porta aberta |
 | 4 | Fio de contas arrebentado | "Isso é proteção. E arrebentou." | 55×27 | 90×91 | Contas brancas, fio partido | Capacho da porta aberta |
-| 5 | Sacola do mercado | "Recibo de hoje cedo: sete velas." | 48×72 | 91×91 | Papel pardo, recibo para fora | Encostada na parede, perto da porta de Ana Paula |
+| 5 | Sacola do mercado | "Recibo de 6 de outubro, de manhã. Sete velas." | 48×72 | 91×91 | Papel pardo, recibo para fora | Encostada na parede, perto da porta de Ana Paula |
 | 6 | Chapéu de palha | "Não é do Lucas. Ele nunca usou chapéu." | 61×40 | 91×91 | Aba larga, faixa escura | Banco |
 | 7 | Cachimbo | "Ainda morno. Cadê quem tava fumando?" | 45×32 | 91×91 | Barro escuro, piteira de madeira | Piso, sob o banco |
 | 8 | Envelope lacrado | "Meu nome, na letra dele. Abro depois de ver o que houve." | 59×37 | 91×92 | Creme, lacre de cera vermelha | Capacho de Ana Paula |
@@ -80,20 +79,24 @@ O andar ("quinto") é proposta.
 
 ## 2. Sala de Lucas
 
-Oito objetos: Cadáver, Símbolos, Velas, Papéis, Livro, Faca, Relógio, Vaso. Cadáver e Símbolos mantêm as pistas de `jogo.js`.
+Oito objetos: Cadáver, Símbolos, Velas, Papéis, Livro, Faca, Relógio, Vaso. O Cadáver mantém a pista de `jogo.js`.
 
 | Objeto | `pista` |
 |---|---|
+| `cadaver` | "É o Lucas. Alguém esteve aqui antes de mim." |
+| `simbolos` | "Esse desenho na parede… Parece que alguém copiou de algum lugar." |
 | `livro` | "Livro de encantarias, cheio de página marcada. Tava estudando isso, Lucas... ou com medo?" |
-| `faca` | "Nem uma gota de sangue. Ele pegou pra se defender. Mas de quê?" |
-| `velas` | "Velas em roda, acesas às pressas. Quem montou isso não sabia o que tava fazendo." |
+| `faca` | "Nem uma gota de sangue na lâmina… Lucas, tu tentou te defender?" |
+| `velas` | "Sete velas vermelhas… A mesma quantidade daquele recibo." |
 | `papeis` | "Recortes de gente sumida, datas circuladas. Tu tava investigando sozinho, era?" |
 | `relogio` | "Parado às 23h47. Foi a hora do estrondo." |
-| `vaso` | "Essa terra escura é do vaso. Esse barro vermelho, não." |
+| `vaso` | "Foi esse vaso que eu ouvi cair? A terra é escura… e esse barro vermelho veio de onde?" |
+
+**Papéis (P7): arte aprovada por Daniel, integrada e conferida na tela em 2027-01-02.** Recorte “Desaparecidos” com AGO circulado junto à mulher e MAR junto ao rapaz, e o cartão com o nome Mãe Jandira. O endereço fica no verso e não aparece. O cartão faz parte dos Papéis: não há nono objeto, e a pista não muda. `papeis.png` (342×259 px) vai na cena; `papeis_icone.png` (264×198 px), na lista, na pista e no Caderno.
 
 Arte pronta, escolhida por Daniel:
 
-- **Relógio:** marca 23h47, com o vidro trincado.
+- **Relógio:** pendurado na parede, parado às 23h47, com o vidro trincado.
 - **Velas:** sete velas vermelhas, como no recibo do Corredor, em roda no chão entre o sofá e Lucas, longe do `exu`.
 - **Vaso:** terra escura e, na frente, poeira seca de barro vermelho. Sem brilho nem poça, para não parecer sangue.
 - Cada um tem também um `<id>_icone.png` limpo, para a lista, a pista e o Caderno.
@@ -113,7 +116,7 @@ Objeto de devoção da casa. **Nunca é pista, arma, suspeito ou fonte do mal.**
 
 > "Paula, se tu tá lendo isso, não deixa levarem o fio. Procura a Mãe Jandira. — L."
 
-("Mãe Jandira" é nome proposto.)
+O nome é o mesmo do cartão que está nos Papéis.
 
 | Opção | Texto | Efeito |
 |---|---|---|
@@ -123,11 +126,13 @@ Objeto de devoção da casa. **Nunca é pista, arma, suspeito ou fonte do mal.**
 
 **Condição:** só a opção escolhida define o final, gravado em `user://savegame.json`.
 
+Texto igual ao de `godot/dados/finais.json`, que é a versão que vale.
+
 **Final A — O Laudo**
-> A perícia chegou antes do sol. Levaram o corpo, as velas, os papéis. No laudo: "causa indeterminada". Três dias depois, o envelope sumiu do cofre de evidências. Na minha bolsa, sem que eu tenha guardado, estava uma conta branca.
+> Chamei a perícia ainda de madrugada. Fotografei cada canto da sala antes que alguém encostasse em qualquer coisa. A perícia chegou antes do sol. Levaram o corpo, as velas, os papéis, o fio de contas e o envelope. Assinei cada item da lista. O delegado da região assumiu o caso naquela mesma manhã. Três dias depois daquela madrugada, o envelope que Lucas deixou pra mim desapareceu do cofre de evidências. Ninguém soube explicar. Ninguém pareceu querer. No sexto dia, saiu o laudo: “causa indeterminada”. Fui afastada do caso por ser vizinha e testemunha. Foi o que me disseram, e era verdade. Não era a única verdade. Na minha bolsa, sem que eu tenha guardado, estava uma conta branca.
 
 **Final B — O Chamado**
-> Mãe Jandira abriu a porta antes que eu batesse. Olhou pro fio na minha mão e ficou um tempo calada. "Esse menino tentou segurar sozinho o que não se segura sozinho. Entra, minha filha. Tu vai precisar ouvir tudo."
+> Não chamei ninguém. Peguei o fio e o envelope. Lembrei do cartão no meio dos papéis do Lucas. Era o mesmo nome da carta. Pedi um carro pro endereço escrito atrás do cartão. Na porta da casa de Mãe Jandira, o cheiro de mato molhado era mais forte que o da cidade. Mãe Jandira abriu a porta antes que eu batesse. Olhou pro fio na minha mão e ficou um tempo calada. “Esse menino tentou segurar sozinho o que não se segura sozinho. Entra, minha filha. Tu vai precisar ouvir tudo.” Só soube na manhã seguinte que a síndica tinha encontrado a porta do Lucas aberta. A perícia já estava no corredor, e eu não estava lá. Disseram que alguém me viu sair do prédio de madrugada.
 
 Os dois terminam em `floresta`, com a legenda: *"Os recortes de Lucas apontavam todos para o mesmo lugar: a mata."*
 
@@ -168,7 +173,7 @@ Cada prompt = **BASE** + linha do objeto. Gerar em 1024×1024, remover o fundo, 
 5. `a single brass door key tied with a short red ribbon`
 6. `a broken red enamel mug in a few large shards`
 7. `an old faded-red portable battery radio with a bent antenna`
-8. `a single cream ceramic wall tile with a star-shaped crack and a dark chipped center, no mud, no clay`
+8. `a single cream ceramic wall tile with one thin dry diagonal crack, no mud, no clay` (a arte final, aprovada em 2027-01-02, veio do ChatGPT)
 
 **Corredor**
 1. `a single bare human footprint in reddish clay mud, seen from above, no blood`
@@ -211,5 +216,5 @@ Same character and same painting style as the reference: bust portrait, three-qu
 ## 6. Pendências
 
 - `paula_em_pe.png` é pixel art: repintar.
-- `floresta.jpg` atual: substituir pela repintura.
+- `floresta.jpg`: **resolvida em 2027-01-02.** A repintura de 1344×756 foi aprovada por Daniel, integrada localmente e testada em 16:9 e 20:9. Substitui a imagem de 1024×576, que mostrava a entidade. Falta publicar no GitHub e testar em aparelho físico.
 - `fundo_investigacao`: substituir pela repintura e reposicionar as hitboxes.

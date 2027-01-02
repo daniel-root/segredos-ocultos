@@ -17,7 +17,7 @@ CENARIO_ESPERADO = (1344, 756)
 BASE_LOGICA = (1280, 720)
 HITBOX_MIN = 88
 TEXTO_MAX = 260  # acima disso a fala fica longa demais para a caixa de diálogo
-SCHEMA = Path(__file__).resolve().parent.parent / "schemas" / "cena_schema.json"
+SCHEMAS = Path(__file__).resolve().parent.parent / "schemas"
 
 Ret = tuple[float, float, float, float]  # esquerda, topo, direita, base
 
@@ -112,6 +112,9 @@ def checar_falas(cena: str, falas: list[dict], godot: Path) -> list[str]:
         quem, som = fala.get("quem"), fala.get("som")
         if quem and quem not in personagens:
             avisos.append(f"[FALA] {cena}: personagem desconhecido: {quem}")
+        expressao = fala.get("expressao")
+        if expressao and expressao not in personagens.get(quem, {}).get("expressoes", {}):
+            avisos.append(f"[FALA] {cena}: expressão desconhecida: {quem or 'narração'}/{expressao}")
         if som and not (godot / "assets" / "audio" / f"{som}.wav").exists():
             avisos.append(f"[FALA] {cena}: som inexistente: {som}")
         if len(fala["texto"]) > TEXTO_MAX:
@@ -124,6 +127,67 @@ def checar_falas(cena: str, falas: list[dict], godot: Path) -> list[str]:
             avisos.append(f"[FALA] {cena}/{fala['id']}: todas as escolhas voltam à pergunta")
         for escolha in escolhas:
             avisos += checar_falas(cena, escolha.get("falas", []), godot)
+    return avisos
+
+
+def checar_personagens(godot: Path) -> list[str]:
+    personagens = json.loads((godot / "dados" / "personagens.json").read_text(encoding="utf-8"))
+    return [
+        f"[ARQUIVO] personagens.json: não existe {recurso}"
+        for dados in personagens.values()
+        for recurso in [dados["retrato"], *dados.get("expressoes", {}).values()]
+        if not caminho_local(recurso, godot).exists()
+    ]
+
+
+def checar_schema(dados: dict, arquivo: str, nome: str) -> list[str]:
+    schema = json.loads((SCHEMAS / nome).read_text(encoding="utf-8"))
+    return [
+        f"[SCHEMA] {arquivo}: {erro.json_path}: {erro.message}"
+        for erro in Draft202012Validator(schema).iter_errors(dados)
+    ]
+
+
+def checar_caderno(godot: Path) -> list[str]:
+    """Cada objeto das buscas tem um único destino: uma anotação ou "somente_busca"."""
+    avisos = []
+    for arq in sorted((godot / "dados").glob("capitulo_*.json")):
+        try:
+            capitulo = json.loads(arq.read_text(encoding="utf-8"))
+            if "caderno" not in capitulo:
+                continue
+            caderno = caminho_local(capitulo["caderno"], godot)
+            dados = json.loads(caderno.read_text(encoding="utf-8"))
+            objetos = [
+                f"{cena['id']}/{objeto['id']}"
+                for cena in capitulo["cenas"]
+                for objeto in json.loads(
+                    caminho_local(cena["arquivo"], godot).read_text(encoding="utf-8")
+                ).get("objetos", [])
+            ]
+        except (OSError, ValueError) as erro:
+            avisos.append(f"[CADERNO] {arq.name}: {erro}")
+            continue
+        erros = checar_schema(dados, caderno.name, "caderno_schema.json")
+        if erros:
+            avisos += erros
+            continue
+        if dados["capitulo"] != capitulo["id"]:
+            avisos.append(f"[CADERNO] {caderno.name}: é do capítulo {dados['capitulo']}")
+        usadas = list(dados["somente_busca"])
+        ids = [anotacao["id"] for anotacao in dados["anotacoes"]]
+        avisos += [f"[CADERNO] id repetido: {i}" for i in sorted(set(ids)) if ids.count(i) > 1]
+        for anotacao in dados["anotacoes"]:
+            usadas += anotacao["fontes"]
+            if "parciais" in anotacao and set(anotacao["parciais"]) != set(anotacao["fontes"]):
+                avisos.append(f"[CADERNO] {anotacao['id']}: parciais não batem com as fontes")
+            if any(fonte.split("/")[0] != anotacao["cena"] for fonte in anotacao["fontes"]):
+                avisos.append(f"[CADERNO] {anotacao['id']}: fonte fora da cena {anotacao['cena']}")
+        for chave in sorted(set(usadas) | set(objetos)):
+            if chave not in objetos:
+                avisos.append(f"[CADERNO] objeto inexistente nas buscas: {chave}")
+            elif usadas.count(chave) != 1:
+                avisos.append(f"[CADERNO] {chave}: esperado em 1 lugar, está em {usadas.count(chave)}")
     return avisos
 
 
@@ -162,11 +226,7 @@ def checar_cena_json(caminho: Path, godot: Path) -> list[str]:
 
 
 def checar_cena(dados: dict, arquivo: str, godot: Path) -> list[str]:
-    schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-    avisos = [
-        f"[SCHEMA] {arquivo}: {erro.json_path}: {erro.message}"
-        for erro in Draft202012Validator(schema).iter_errors(dados)
-    ]
+    avisos = checar_schema(dados, arquivo, "cena_schema.json")
     if avisos:
         return avisos  # sem o formato certo, as contas abaixo não fazem sentido
 
@@ -212,6 +272,8 @@ def main() -> None:
         checar_cenarios(args.cenarios)
         + checar_objetos(args.objetos)
         + checar_imports(args.godot)
+        + checar_personagens(args.godot)
+        + checar_caderno(args.godot)
     )
     cenas = args.json
     if cenas is None:

@@ -3,7 +3,6 @@
   "nome": "Cozinha de Ana Paula",
   "fundo": "res://assets/cenarios/cozinha.webp",
   "fala_abertura": "“Tem coisa errada. Vou pegar o que preciso e ver de perto.”",
-  "fala_encerramento": "“Pronto. Lucas, aguenta aí que eu tô indo.”",
   "enfeites": [],
   "objetos": [
     { "id": "celular", "nome": "Celular", "sprite": "res://assets/objetos/cozinha/celular.png", "icone": "res://assets/objetos/cozinha/celular_icone.png", "caixa": [264.5, 286.7, 46.2, 55.2], "hitbox": [241.9, 257.1, 91.4, 91.4], "pista": "“Lucas, às 23h20… ‘Tu tá em casa?’ Como é que eu não vi isso?”" },
