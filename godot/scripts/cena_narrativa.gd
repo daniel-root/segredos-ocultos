@@ -4,10 +4,12 @@ extends Control
 const Dados := preload("res://scripts/dados.gd")
 const CaixaDialogo := preload("res://scripts/caixa_dialogo.gd")
 const Caderno := preload("res://scripts/caderno.gd")
+const MapaJornada := preload("res://scripts/mapa_jornada.gd")
 
 var _dados: Dictionary = {}
 var _respostas: Dictionary = {}
 var _fim_do_capitulo: bool = false
+var _mapa: MapaJornada
 
 @onready var _fundo: TextureRect = $Fundo
 @onready var _caixa: CaixaDialogo = $CaixaDialogo
@@ -24,6 +26,9 @@ func _ready() -> void:
 	_caixa.escolha_feita.connect(_ao_escolher)
 	_caixa.caderno_pedido.connect(_abrir_caderno)
 	_caixa.terminou.connect(_ao_terminar)
+	_mapa = MapaJornada.new()
+	add_child(_mapa)
+	_mapa.continuar_pedido.connect(GameManager.abrir_titulo)
 	_caixa.tocar(_dados["falas"])
 
 
@@ -44,7 +49,7 @@ func _abrir_caderno() -> void:
 ## As respostas só são gravadas aqui: quem sai no meio recomeça a cena.
 func _ao_terminar() -> void:
 	if _fim_do_capitulo:
-		GameManager.abrir_titulo()
+		_mapa.abrir(GameManager.mapa_da_jornada(), str(_dados["nome"]))
 	elif GameManager.concluir_narrativa(_respostas):
 		GameManager.abrir_cena_atual()
 	else:
