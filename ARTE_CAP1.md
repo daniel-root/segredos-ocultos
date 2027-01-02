@@ -89,7 +89,12 @@ Oito objetos: Cadáver, Símbolos, Velas, Papéis, Livro, Faca, Relógio, Vaso. 
 | `relogio` | "Parado às 23h47. Foi a hora do estrondo." |
 | `vaso` | "Essa terra escura é do vaso. Esse barro vermelho, não." |
 
-A arte das velas mostra sete, como no recibo do Corredor.
+Arte pronta, escolhida por Daniel:
+
+- **Relógio:** marca 23h47, com o vidro trincado.
+- **Velas:** sete velas vermelhas, como no recibo do Corredor, em roda no chão entre o sofá e Lucas, longe do `exu`.
+- **Vaso:** terra escura e, na frente, poeira seca de barro vermelho. Sem brilho nem poça, para não parecer sangue.
+- Cada um tem também um `<id>_icone.png` limpo, para a lista, a pista e o Caderno.
 
 ### `exu` (área neutra, não clicável)
 
@@ -203,7 +208,6 @@ Same character and same painting style as the reference: bust portrait, three-qu
 
 ## 6. Pendências
 
-- `relogio.png` marca 10h09 e a pista diz 23h47; `velas.png` tem 3 velas, não 7; `vaso.png` não mostra o barro vermelho: repintar.
 - `paula_em_pe.png` é pixel art: repintar.
 - `floresta.jpg` atual: substituir pela repintura.
 - `fundo_investigacao`: substituir pela repintura e reposicionar as hitboxes.
