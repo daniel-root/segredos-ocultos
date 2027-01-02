@@ -206,7 +206,7 @@ func _acertar(objeto: ObjetoEscondido) -> void:
 	_pistas_achadas.append("%s/%s" % [GameManager.cena_atual, objeto.id])
 	_hud.mostrar_aviso(Dados.texto("nova_pista"), objeto.pista, [
 		{"texto": Dados.texto("continuar"), "acao": _conferir_vitoria},
-	], objeto.textura)
+	], objeto.icone)
 
 
 func _errar(ponto: Vector2) -> void:

@@ -8,7 +8,8 @@ const HITBOX_MINIMA: Vector2 = Vector2(88.0, 88.0)
 var id: String = ""
 var nome: String = ""
 var pista: String = ""
-var textura: Texture2D = null
+## Imagem limpa para a lista, a pista e o Caderno. O sprite da cena pode estar camuflado.
+var icone: Texture2D = null
 var hitbox: Rect2 = Rect2()
 ## Retângulo do desenho na cena (campo "caixa" do JSON).
 var caixa: Rect2 = Rect2()
@@ -21,7 +22,7 @@ func configurar(dados: Dictionary) -> void:
 	pista = Dados.texto_opcional(dados, "pista")
 	caixa = Dados.ler_rect(dados["caixa"])
 	var sprite: Sprite2D = criar_sprite(dados)
-	textura = sprite.texture
+	icone = carregar_icone(dados)
 	position = sprite.position
 	sprite.position = Vector2.ZERO
 	add_child(sprite)
@@ -34,6 +35,11 @@ func coletar() -> void:
 	var animacao: Tween = create_tween().set_parallel()
 	animacao.tween_property(self, "scale", Vector2(1.6, 1.6), 0.6)
 	animacao.tween_property(self, "modulate:a", 0.0, 0.6)
+
+
+## "icone" é opcional no JSON: sem ele, vale o próprio sprite.
+static func carregar_icone(dados: Dictionary) -> Texture2D:
+	return load(str(dados.get("icone", dados["sprite"]))) as Texture2D
 
 
 ## Cria o sprite centralizado na "caixa", sem distorcer a proporção da arte.

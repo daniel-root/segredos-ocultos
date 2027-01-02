@@ -136,7 +136,7 @@
 ## B4. Pendências de arte (o que falta produzir)
 
 1. **Mestres lossless das cenas:** `fundo_investigacao`, `cozinha`, `corredor`, `rua`, `banheiro`, `varanda`, `fortaleza`, `inicio`, `fim`, `floresta`. Formato PNG ou WebP lossless, com resolução igual ou maior que 1344×756. Não bloqueia o MVP técnico: os `.webp` atuais são substituídos com os mesmos nomes.
-2. **Itens da Cozinha e do Corredor (16 no total):** são **16 PNG novos** com alfa. Os 4 sobrantes da Sala (travesseiro, pato, controle, meia) não são usados. Lista aprovada em `ARTE_CAP1.md`.
+2. **Itens da Cozinha e do Corredor (16 no total): PRONTOS.** São **16 PNG novos** com alfa, mais um ícone limpo de cada. Os 4 sobrantes da Sala (travesseiro, pato, controle, meia) não são usados. Lista aprovada em `ARTE_CAP1.md`.
 3. **Escala única dos objetos:** hoje variam de 41 a 363 px de largura. Definir uma escala por cena e aplicar a todos os sprites.
 4. **Ana Paula:** confirmar o `paula_em_pe.png` (344×1036) como versão oficial. Se ele for o único, o sprite de retrato de diálogo também precisa ser produzido.
 
