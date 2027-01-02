@@ -7,6 +7,7 @@
     { "id": "varanda", "arquivo": "res://dados/cenas/varanda.json" },
     { "id": "cozinha_chegada", "arquivo": "res://dados/cenas/cozinha_chegada.json" },
     { "id": "cozinha", "arquivo": "res://dados/cenas/cozinha.json" },
+    { "id": "passagem_cozinha", "arquivo": "res://dados/cenas/passagem_cozinha.json" },
     { "id": "corredor", "arquivo": "res://dados/cenas/corredor.json" },
     { "id": "sala", "arquivo": "res://dados/cenas/sala.json" }
   ],

@@ -37,7 +37,7 @@
 
 **Cenas narrativas (3, só diálogo, sem busca):** Rua (`rua`), Banheiro (`banheiro`), Varanda (`varanda`).
 
-**Ordem das cenas:** Rua → Banheiro → Varanda → **Cozinha** → **Corredor** → **Sala de Lucas** → escolha final → `floresta`.
+**Ordem das cenas:** Rua → Banheiro → Varanda → **Cozinha** → passagem de tempo → **Corredor** → **Sala de Lucas** → escolha final → `floresta`.
 
 **Dona ou dono de cada cômodo:**
 

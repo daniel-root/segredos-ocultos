@@ -12,6 +12,7 @@ Base: `DECISOES_PRE_PRODUCAO.md`. Complemento: `PESQUISA_PRE_PRODUCAO.md`. Em ca
 | 2 | Banheiro | Apto de Ana Paula | Narrativa |
 | 3 | Varanda | Apto de Ana Paula | Narrativa |
 | 4 | Cozinha | Apto de Ana Paula | **Busca 1** |
+| 4b | Passagem de tempo | Apto de Ana Paula | Narrativa, sem busca, sem pistas e sem pontos |
 | 5 | Corredor | Área comum | **Busca 2** |
 | 6 | Sala | Apto de Lucas (cena do crime) | **Busca 3** + decisão |
 | 7 | `floresta` | — | Gancho |
@@ -30,6 +31,7 @@ Base: `DECISOES_PRE_PRODUCAO.md`. Complemento: `PESQUISA_PRE_PRODUCAO.md`. Em ca
 | Cozinha | `BOOM!` | "Minha Oxum! Isso veio aqui do lado. Da casa do Lucas." |
 | Cozinha, antes da busca | | "Tem coisa errada. Vou pegar o que preciso e ver de perto." |
 | Cozinha, depois da busca | | "Pronto. Lucas, aguenta aí que eu tô indo." |
+| Passagem, após a busca | | narração: "Ana Paula olha para o celular." · "Já passou da meia-noite?" · "Eu fiquei esse tempo todo aqui…" · "Lucas, por favor… atende." · narração: "Nenhuma resposta." · "Chega de esperar. Vou lá ver com meus próprios olhos." |
 | Corredor, ao entrar | | "A porta do vizinho está aberta." |
 | Sala, ao entrar | | "O que aconteceu aqui…" |
 
@@ -55,7 +57,7 @@ O que ela junta para sair, o que o tremor derrubou e o que veio estranho da pare
 | 5 | Chave reserva | Levar | "A chave que o Lucas deixou comigo. 'Só por garantia', ele disse." | 36×52 | 91×91 | Chave de latão com fita vermelha | Pendurada no puxador do armário |
 | 6 | Caneca quebrada | Tremor | "Caiu sozinha. Aquele estrondo mexeu o prédio todo." | 51×45 | 91×93 | Caneca esmaltada vermelha, com cacos | Piso, ao lado do fogão |
 | 7 | Rádio de pilha | Sinal | "Desliguei isso cedo. Por que tá chiando?" | 74×87 | 91×91 | Vermelho desbotado, antena reta | Mesa, atrás da fruteira |
-| 8 | Azulejo rachado | Sinal | "Rachou do lado que dá pro apartamento dele. E tem barro vermelho na fenda." | 43×45 | 93×91 | Azulejo com rachadura escura e barro | Parede, sob o micro-ondas |
+| 8 | Azulejo rachado | Sinal | "Essa rachadura não tava aqui. É bem na parede que dá pro apartamento do Lucas." | 43×45 | 93×91 | Azulejo com rachadura em estrela e miolo escuro. Sem barro | Parede, sob o micro-ondas |
 
 A chave reserva é narrativa: a porta já está aberta quando ela chega.
 
@@ -166,7 +168,7 @@ Cada prompt = **BASE** + linha do objeto. Gerar em 1024×1024, remover o fundo, 
 5. `a single brass door key tied with a short red ribbon`
 6. `a broken red enamel mug in a few large shards`
 7. `an old faded-red portable battery radio with a bent antenna`
-8. `a single cream ceramic wall tile with a dark jagged crack filled with reddish clay`
+8. `a single cream ceramic wall tile with a star-shaped crack and a dark chipped center, no mud, no clay`
 
 **Corredor**
 1. `a single bare human footprint in reddish clay mud, seen from above, no blood`
