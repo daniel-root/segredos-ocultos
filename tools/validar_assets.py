@@ -42,7 +42,7 @@ def checar_objetos(pasta: Path) -> list[str]:
     avisos = []
     if not pasta.exists():
         return [f"[INFO] Pasta de objetos não encontrada: {pasta}"]
-    for arq in sorted(pasta.iterdir()):
+    for arq in sorted(pasta.rglob("*")):
         if arq.suffix.lower() not in {".png", ".webp"}:
             continue
         with Image.open(arq) as img:
@@ -173,6 +173,7 @@ def checar_cena(dados: dict, arquivo: str, godot: Path) -> list[str]:
     cena = dados["id"]
     objetos, enfeites = dados.get("objetos", []), dados.get("enfeites", [])
     recursos = [dados["fundo"]] + [item["sprite"] for item in objetos + enfeites]
+    recursos += [item["icone"] for item in objetos if "icone" in item]
     faltando = [r for r in recursos if not caminho_local(r, godot).exists()]
     if faltando:
         return [f"[ARQUIVO] {cena}: não existe {r}" for r in faltando]

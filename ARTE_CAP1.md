@@ -40,21 +40,22 @@ Medidas em px da arte-base 1344×756 (escala para 1280×720: ×0,952).
 - **Hitbox:** mínimo de 96×96 px na arte (≈ 91 px na base), sem sobreposição.
 - **Área útil:** y entre 70 e 640.
 - São 16 PNG novos. Nenhum dos 4 sobrantes da Sala é usado.
+- **Arte pronta** em `godot/assets/objetos/cozinha/` e `corredor/`. Cada objeto tem dois arquivos: `<id>.png`, misturado à luz da cena, e `<id>_icone.png`, limpo, para a lista, a pista e o Caderno. As medidas abaixo são em pixels da tela base (1280×720).
 
 ### Cozinha de Ana Paula
 
 O que ela junta para sair, o que o tremor derrubou e o que veio estranho da parede que divide com Lucas. Não há evidência do crime.
 
-| # | Nome | Grupo | `pista` | Sprite (L×A) | Hitbox | Descrição visual | Posição |
+| # | Nome | Grupo | `pista` | Tamanho na cena (L×A) | Hitbox | Descrição visual | Posição |
 |---|---|---|---|---|---|---|---|
-| 1 | Celular | Levar | "Mensagem do Lucas, não lida: 'Tu tá em casa?'" | 110×70 | 120×96 | Preto, tela acesa em azul | Mesa, canto direito |
-| 2 | Lanterna | Levar | "Pilha nova. Do jeito que a luz piscou, melhor levar." | 140×70 | 150×96 | Metal amarelo, cabo emborrachado | Bancada junto à pia |
-| 3 | Distintivo | Levar | "De folga ou não, continuo sendo perita." | 80×110 | 96×120 | Carteira de couro aberta, brasão genérico | Bancada direita |
-| 4 | Luvas de perícia | Levar | "Se for o que eu tô pensando, não encosto em nada sem elas." | 120×80 | 130×96 | Par de luvas azuis de nitrilo | Bancada à direita do fogão |
-| 5 | Chave reserva | Levar | "A chave que o Lucas deixou comigo. 'Só por garantia', ele disse." | 100×70 | 110×96 | Chave de latão com fita vermelha | Mesa, canto esquerdo |
-| 6 | Caneca quebrada | Tremor | "Caiu sozinha. Aquele estrondo mexeu o prédio todo." | 130×80 | 140×96 | Cacos de caneca esmaltada vermelha | Piso diante da pia |
-| 7 | Rádio de pilha | Sinal | "Desliguei isso cedo. Por que tá chiando?" | 150×110 | 160×120 | Vermelho desbotado, antena torta | Bancada esquerda |
-| 8 | Azulejo rachado | Sinal | "Rachou do lado que dá pro apartamento dele. E tem barro vermelho na fenda." | 100×100 | 110×110 | Azulejo com rachadura escura e barro | Parede de azulejos, à direita |
+| 1 | Celular | Levar | "Mensagem do Lucas, não lida: 'Tu tá em casa?'" | 46×55 | 91×91 | Tela acesa em azul | Peitoril da janela, contra o vidro escuro |
+| 2 | Lanterna | Levar | "Pilha nova. Do jeito que a luz piscou, melhor levar." | 86×38 | 93×91 | Metal amarelo, cabo emborrachado | Bancada, na frente do porta-pão |
+| 3 | Distintivo | Levar | "De folga ou não, continuo sendo perita." | 42×59 | 91×91 | Carteira de couro aberta, brasão genérico | Bancada, encostado na cafeteira |
+| 4 | Luvas de perícia | Levar | "Se for o que eu tô pensando, não encosto em nada sem elas." | 70×40 | 91×91 | Par de luvas azuis de nitrilo | Borda da pia |
+| 5 | Chave reserva | Levar | "A chave que o Lucas deixou comigo. 'Só por garantia', ele disse." | 36×52 | 91×91 | Chave de latão com fita vermelha | Pendurada no puxador do armário |
+| 6 | Caneca quebrada | Tremor | "Caiu sozinha. Aquele estrondo mexeu o prédio todo." | 51×45 | 91×93 | Caneca esmaltada vermelha, com cacos | Piso, ao lado do fogão |
+| 7 | Rádio de pilha | Sinal | "Desliguei isso cedo. Por que tá chiando?" | 74×87 | 91×91 | Vermelho desbotado, antena reta | Mesa, atrás da fruteira |
+| 8 | Azulejo rachado | Sinal | "Rachou do lado que dá pro apartamento dele. E tem barro vermelho na fenda." | 43×45 | 93×91 | Azulejo com rachadura escura e barro | Parede, sob o micro-ondas |
 
 A chave reserva é narrativa: a porta já está aberta quando ela chega.
 
@@ -62,18 +63,18 @@ A chave reserva é narrativa: a porta já está aberta quando ela chega.
 
 Vestígios entre os dois apartamentos.
 
-| # | Nome | `pista` | Sprite (L×A) | Hitbox | Descrição visual | Posição |
+| # | Nome | `pista` | Tamanho na cena (L×A) | Hitbox | Descrição visual | Posição |
 |---|---|---|---|---|---|---|
-| 1 | Pegada de barro | "Pé descalço, barro vermelho. No quinto andar?" | 120×80 | 130×96 | Pé em barro vermelho | Piso, diante da porta aberta |
-| 2 | Pega-ladrão arrancado | "Arrancado de dentro pra fora. Alguém saiu na marra." | 70×130 | 96×140 | Corrente de latão pendurada | Batente da porta aberta |
-| 3 | Sal grosso rompido | "Ele fez uma linha na porta. Alguma coisa passou por cima." | 180×70 | 190×96 | Linha de sal grosso interrompida | Soleira da porta aberta |
-| 4 | Fio de contas arrebentado | "Isso é proteção. E arrebentou." | 120×80 | 130×96 | Contas brancas, fio partido | Capacho da porta aberta |
-| 5 | Sacola do mercado | "Recibo de hoje cedo: sete velas." | 120×140 | 130×150 | Papel pardo, alça de barbante | Ao lado da porta aberta |
-| 6 | Chapéu de palha | "Não é do Lucas. Ele nunca usou chapéu." | 140×90 | 150×100 | Aba larga, faixa escura | Banco |
-| 7 | Cachimbo | "Ainda morno. Cadê quem tava fumando?" | 110×70 | 120×96 | Barro escuro, piteira de madeira | Piso, junto ao banco |
-| 8 | Envelope lacrado | "Meu nome, na letra dele. Abro depois de ver o que houve." | 130×85 | 140×96 | Creme, lacre de cera vermelha | Sob a porta de Ana Paula |
+| 1 | Pegada de barro | "Pé descalço, barro vermelho. No quinto andar?" | 63×34 | 91×93 | Pé em barro vermelho | Piso, na luz da porta aberta |
+| 2 | Pega-ladrão arrancado | "Arrancado de dentro pra fora. Alguém saiu na marra." | 23×70 | 91×91 | Corrente de latão pendurada | Batente da porta aberta |
+| 3 | Sal grosso rompido | "Ele fez uma linha na porta. Alguma coisa passou por cima." | 63×38 | 93×91 | Linha de sal grosso interrompida | Soleira da porta aberta |
+| 4 | Fio de contas arrebentado | "Isso é proteção. E arrebentou." | 55×27 | 90×91 | Contas brancas, fio partido | Capacho da porta aberta |
+| 5 | Sacola do mercado | "Recibo de hoje cedo: sete velas." | 48×72 | 91×91 | Papel pardo, recibo para fora | Encostada na parede, perto da porta de Ana Paula |
+| 6 | Chapéu de palha | "Não é do Lucas. Ele nunca usou chapéu." | 61×40 | 91×91 | Aba larga, faixa escura | Banco |
+| 7 | Cachimbo | "Ainda morno. Cadê quem tava fumando?" | 45×32 | 91×91 | Barro escuro, piteira de madeira | Piso, sob o banco |
+| 8 | Envelope lacrado | "Meu nome, na letra dele. Abro depois de ver o que houve." | 59×37 | 91×92 | Creme, lacre de cera vermelha | Capacho de Ana Paula |
 
-O andar ("quinto") é proposta. `cachimbo.png` existe, mas é chapado e precisa ser repintado.
+O andar ("quinto") é proposta.
 
 ## 2. Sala de Lucas
 

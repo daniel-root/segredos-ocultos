@@ -91,7 +91,7 @@ func montar_lista(objetos: Array[ObjetoEscondido]) -> void:
 	_miniaturas.clear()
 	for objeto: ObjetoEscondido in objetos:
 		var miniatura: TextureRect = TextureRect.new()
-		miniatura.texture = objeto.textura
+		miniatura.texture = objeto.icone
 		miniatura.custom_minimum_size = TAMANHO_MINIATURA
 		miniatura.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		miniatura.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

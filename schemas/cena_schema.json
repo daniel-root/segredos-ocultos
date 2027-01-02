@@ -115,6 +115,10 @@
           "sprite": {
             "$ref": "#/$defs/recurso"
           },
+          "icone": {
+            "description": "Opcional. Imagem limpa para a lista, a pista e o Caderno, quando o sprite da cena é camuflado.",
+            "$ref": "#/$defs/recurso"
+          },
           "caixa": {
             "$ref": "#/$defs/retangulo"
           },
