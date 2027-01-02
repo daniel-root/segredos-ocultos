@@ -37,7 +37,27 @@
       "falas": [
         {
           "quem": "ana_paula",
-          "texto": "A perícia chegou antes do sol. Levaram o corpo, as velas, os papéis. No laudo: “causa indeterminada”. Três dias depois, o envelope sumiu do cofre de evidências. Na minha bolsa, sem que eu tenha guardado, estava uma conta branca."
+          "texto": "Chamei a perícia ainda de madrugada. Fotografei cada canto da sala antes que alguém encostasse em qualquer coisa."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "A perícia chegou antes do sol. Levaram o corpo, as velas, os papéis e o fio de contas. Assinei cada item da lista."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "O delegado da região assumiu o caso naquela mesma manhã. Seis dias depois, o laudo saiu: “causa indeterminada”."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "Três dias depois, o envelope que Lucas deixou para mim sumiu do cofre de evidências. Ninguém soube explicar. Ninguém pareceu querer."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "Fui afastada do caso por ser vizinha e testemunha. Foi o que me disseram, e era verdade. Não era a única verdade."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "Na minha bolsa, sem que eu tenha guardado, estava uma conta branca."
         },
         {
           "texto": "Os recortes de Lucas apontavam todos para o mesmo lugar: a mata."
@@ -51,7 +71,26 @@
       "falas": [
         {
           "quem": "ana_paula",
-          "texto": "Mãe Jandira abriu a porta antes que eu batesse. Olhou pro fio na minha mão e ficou um tempo calada. “Esse menino tentou segurar sozinho o que não se segura sozinho. Entra, minha filha. Tu vai precisar ouvir tudo.”"
+          "texto": "Não chamei ninguém. Peguei o fio e o envelope e pedi um carro pelo celular, sem olhar para onde ele me levava."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "Na porta da casa de Mãe Jandira, o cheiro de mato molhado era mais forte que o da cidade."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "Mãe Jandira abriu a porta antes que eu batesse. Olhou pro fio na minha mão e ficou um tempo calada."
+        },
+        {
+          "texto": "“Esse menino tentou segurar sozinho o que não se segura sozinho. Entra, minha filha. Tu vai precisar ouvir tudo.”"
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "Só soube na manhã seguinte que a síndica tinha encontrado a porta do Lucas aberta. A perícia já estava no corredor, e eu não estava lá."
+        },
+        {
+          "quem": "ana_paula",
+          "texto": "Disseram que alguém me viu sair do prédio de madrugada."
         },
         {
           "texto": "Os recortes de Lucas apontavam todos para o mesmo lugar: a mata."
