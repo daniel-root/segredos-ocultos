@@ -4,9 +4,11 @@ extends CanvasLayer
 
 signal dica_pedida
 signal pausa_pedida
+signal caderno_pedido
 
 const Dados := preload("res://scripts/dados.gd")
 const ObjetoEscondido := preload("res://scripts/objeto_escondido.gd")
+const Caderno := preload("res://scripts/caderno.gd")
 const TAMANHO_MINIATURA: Vector2 = Vector2(104.0, 60.0)
 
 var _miniaturas: Dictionary = {}
@@ -16,6 +18,8 @@ var _miniaturas: Dictionary = {}
 @onready var _pontos: Label = %Pontos
 @onready var _botao_pausa: Button = %BotaoPausa
 @onready var _botao_dica: Button = %BotaoDica
+@onready var _botao_caderno: Button = %BotaoCaderno
+@onready var _caderno: Caderno = %Caderno
 @onready var _lista: HBoxContainer = %Lista
 @onready var _aviso: ColorRect = %Aviso
 @onready var _aviso_titulo: Label = %AvisoTitulo
@@ -39,6 +43,8 @@ func _ready() -> void:
 	_pausa_menu.text = Dados.texto("voltar_menu")
 	_botao_dica.pressed.connect(dica_pedida.emit)
 	_botao_pausa.pressed.connect(pausa_pedida.emit)
+	_botao_caderno.text = Dados.texto("caderno")
+	_botao_caderno.pressed.connect(caderno_pedido.emit)
 	_relaxado.toggled.connect(GameManager.definir_modo_relaxado)
 	_volume_musica.value_changed.connect(GameManager.definir_volume_musica)
 	_volume_efeitos.value_changed.connect(GameManager.definir_volume_efeitos)
@@ -124,7 +130,7 @@ func _ao_escolher(acao: Callable) -> void:
 # --- Pausa ---
 
 func abrir_pausa() -> void:
-	if _aviso.visible or _pausa.visible:
+	if _aviso.visible or _pausa.visible or _caderno.visible:
 		return
 	_relaxado.set_pressed_no_signal(GameManager.modo_relaxado)
 	_volume_musica.set_value_no_signal(GameManager.volume_musica)
@@ -142,6 +148,13 @@ func _fechar_pausa() -> void:
 func _sair_para_menu() -> void:
 	GameManager.salvar()
 	GameManager.abrir_titulo()
+
+
+# --- Caderno de Pistas ---
+
+func abrir_caderno(pistas: Array[Dictionary]) -> void:
+	if not _aviso.visible and not _pausa.visible:
+		_caderno.abrir(pistas)
 
 
 ## No celular, afasta os botões laterais do entalhe da câmera.

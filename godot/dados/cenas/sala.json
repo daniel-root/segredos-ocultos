@@ -9,11 +9,11 @@
   "objetos": [
     { "id": "cadaver", "nome": "Cadáver", "sprite": "res://assets/objetos/cadaver.png", "caixa": [476.6, 496.7, 350.0, 124.7], "hitbox": [477, 505, 345, 116], "pista": "“É o Lucas. Alguém esteve aqui antes de mim.”" },
     { "id": "simbolos", "nome": "Símbolos", "sprite": "res://assets/objetos/simbolos.png", "caixa": [132.5, 259.9, 68.5, 68.7], "perspectiva": [0.6, -0.09, 0, 1], "pista": "“Que símbolo é esse? Não parece coisa de gente comum.”" },
-    { "id": "velas", "nome": "Velas", "sprite": "res://assets/objetos/velas.png", "caixa": [681.3, 283.8, 50.6, 57.5], "pista": null },
-    { "id": "papeis", "nome": "Papéis", "sprite": "res://assets/objetos/papeis.png", "caixa": [822.8, 466.8, 104.2, 79.2], "pista": null },
-    { "id": "livro", "nome": "Livro", "sprite": "res://assets/objetos/livro.png", "caixa": [223.4, 425.7, 78.2, 58.3], "pista": null },
-    { "id": "faca", "nome": "Faca", "sprite": "res://assets/objetos/faca.png", "caixa": [70.7, 571.4, 81.9, 42.6], "perspectiva": [1, 0, 0, 0.7], "pista": null },
-    { "id": "relogio", "nome": "Relógio", "sprite": "res://assets/objetos/relogio.png", "caixa": [201.0, 29.9, 87.9, 88.1], "perspectiva": [0.62, 0.23, 0, 1], "pista": null },
-    { "id": "vaso", "nome": "Vaso de Planta Caído", "sprite": "res://assets/objetos/vaso.png", "caixa": [651.5, 422.0, 100.5, 76.9], "pista": null }
+    { "id": "velas", "nome": "Velas", "sprite": "res://assets/objetos/velas.png", "caixa": [681.3, 283.8, 50.6, 57.5], "pista": "“Velas em roda, acesas às pressas. Quem montou isso não sabia o que tava fazendo.”" },
+    { "id": "papeis", "nome": "Papéis", "sprite": "res://assets/objetos/papeis.png", "caixa": [822.8, 466.8, 104.2, 79.2], "pista": "“Recortes de gente sumida, datas circuladas. Tu tava investigando sozinho, era?”" },
+    { "id": "livro", "nome": "Livro", "sprite": "res://assets/objetos/livro.png", "caixa": [223.4, 425.7, 78.2, 58.3], "pista": "“Livro de encantarias, cheio de página marcada. Tava estudando isso, Lucas… ou com medo?”" },
+    { "id": "faca", "nome": "Faca", "sprite": "res://assets/objetos/faca.png", "caixa": [70.7, 571.4, 81.9, 42.6], "perspectiva": [1, 0, 0, 0.7], "pista": "“Nem uma gota de sangue. Ele pegou pra se defender. Mas de quê?”" },
+    { "id": "relogio", "nome": "Relógio", "sprite": "res://assets/objetos/relogio.png", "caixa": [201.0, 29.9, 87.9, 88.1], "perspectiva": [0.62, 0.23, 0, 1], "pista": "“Parado às 23h47. Foi a hora do estrondo.”" },
+    { "id": "vaso", "nome": "Vaso de Planta Caído", "sprite": "res://assets/objetos/vaso.png", "caixa": [651.5, 422.0, 100.5, 76.9], "pista": "“Essa terra escura é do vaso. Esse barro vermelho, não.”" }
   ]
 }

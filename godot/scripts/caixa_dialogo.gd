@@ -3,11 +3,12 @@ extends Control
 ## e avisa por sinais. Não conhece a cena nem o progresso do jogo.
 ##
 ## Fala: {"texto", "quem"?, "som"?, "id"?, "escolhas"?}. Sem "quem", é narração.
-## Escolha: {"id", "texto", "falas"?, "volta"?}. As "falas" dela tocam em seguida, e
-## "volta": true repete a pergunta depois delas.
+## Escolha: {"id", "texto", "falas"?, "volta"?, "caderno"?}. As "falas" dela tocam em
+## seguida, e "volta": true repete a pergunta depois delas. "caderno": true pede o Caderno.
 
 signal fala_mostrada(fala: Dictionary)
 signal escolha_feita(id_fala: String, id_escolha: String)
+signal caderno_pedido
 signal terminou
 
 const Dados := preload("res://scripts/dados.gd")
@@ -96,6 +97,8 @@ func _liberar_escolhas() -> void:
 
 
 func _escolher(escolha: Dictionary) -> void:
+	if escolha.get("caderno") == true:
+		caderno_pedido.emit()
 	var seguintes: Array[Dictionary] = []
 	seguintes.assign(escolha.get("falas", []))
 	if escolha.get("volta") == true:

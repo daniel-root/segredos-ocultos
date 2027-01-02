@@ -1,0 +1,19 @@
+{
+  "id": "cozinha_chegada",
+  "nome": "Cozinha de Ana Paula",
+  "fundo": "res://assets/cenarios/cozinha.webp",
+  "falas": [
+    {
+      "quem": "ana_paula",
+      "texto": "“Deve ser coisa da minha cabeça. Dia cansativo dá nisso.”"
+    },
+    {
+      "texto": "BOOM!!",
+      "som": "boom"
+    },
+    {
+      "quem": "ana_paula",
+      "texto": "“Minha Oxum! Isso veio aqui do lado. Da casa do Lucas.”"
+    }
+  ]
+}

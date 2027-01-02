@@ -5,17 +5,25 @@
     "fundo": "res://assets/cenarios/fundo_investigacao.webp",
     "falas": [
       {
+        "texto": "Ana Paula abre o envelope achado no corredor."
+      },
+      {
         "id": "final",
-        "quem": "ana_paula",
-        "texto": "[Texto provisório] O que fazer com o que encontrei aqui?",
+        "texto": "“Paula, se tu tá lendo isso, não deixa levarem o fio. Procura a Mãe Jandira. — L.”",
         "escolhas": [
           {
-            "id": "final_a",
-            "texto": "[Texto provisório] Opção que leva ao final A"
+            "id": "laudo",
+            "texto": "“Isso é prova. Vou chamar a perícia e registrar tudo.”"
           },
           {
-            "id": "final_b",
-            "texto": "[Texto provisório] Opção que leva ao final B"
+            "id": "chamado",
+            "texto": "“Vou atrás da Mãe Jandira antes que apaguem esse rastro.”"
+          },
+          {
+            "id": "rever_caderno",
+            "texto": "“Calma. Deixa eu rever o caderno.”",
+            "caderno": true,
+            "volta": true
           }
         ]
       }
@@ -23,22 +31,30 @@
   },
   "finais": [
     {
-      "id": "final_a",
-      "nome": "[Texto provisório] Final A",
+      "id": "laudo",
+      "nome": "O Laudo",
       "fundo": "res://assets/cenarios/floresta.jpg",
       "falas": [
         {
-          "texto": "[Texto provisório] Desfecho do final A e gancho para a primeira lenda."
+          "quem": "ana_paula",
+          "texto": "A perícia chegou antes do sol. Levaram o corpo, as velas, os papéis. No laudo: “causa indeterminada”. Três dias depois, o envelope sumiu do cofre de evidências. Na minha bolsa, sem que eu tenha guardado, estava uma conta branca."
+        },
+        {
+          "texto": "Os recortes de Lucas apontavam todos para o mesmo lugar: a mata."
         }
       ]
     },
     {
-      "id": "final_b",
-      "nome": "[Texto provisório] Final B",
+      "id": "chamado",
+      "nome": "O Chamado",
       "fundo": "res://assets/cenarios/floresta.jpg",
       "falas": [
         {
-          "texto": "[Texto provisório] Desfecho do final B e gancho para a primeira lenda."
+          "quem": "ana_paula",
+          "texto": "Mãe Jandira abriu a porta antes que eu batesse. Olhou pro fio na minha mão e ficou um tempo calada. “Esse menino tentou segurar sozinho o que não se segura sozinho. Entra, minha filha. Tu vai precisar ouvir tudo.”"
+        },
+        {
+          "texto": "Os recortes de Lucas apontavam todos para o mesmo lugar: a mata."
         }
       ]
     }
