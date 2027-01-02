@@ -3,6 +3,7 @@ extends Control
 
 const Dados := preload("res://scripts/dados.gd")
 const CaixaDialogo := preload("res://scripts/caixa_dialogo.gd")
+const Caderno := preload("res://scripts/caderno.gd")
 
 var _dados: Dictionary = {}
 var _respostas: Dictionary = {}
@@ -11,6 +12,7 @@ var _fim_do_capitulo: bool = false
 @onready var _fundo: TextureRect = $Fundo
 @onready var _caixa: CaixaDialogo = $CaixaDialogo
 @onready var _menu: Button = $BotaoMenu
+@onready var _caderno: Caderno = $Caderno
 
 
 func _ready() -> void:
@@ -20,6 +22,7 @@ func _ready() -> void:
 	_menu.pressed.connect(GameManager.abrir_titulo)
 	_caixa.fala_mostrada.connect(_ao_mostrar_fala)
 	_caixa.escolha_feita.connect(_ao_escolher)
+	_caixa.caderno_pedido.connect(_abrir_caderno)
 	_caixa.terminou.connect(_ao_terminar)
 	_caixa.tocar(_dados["falas"])
 
@@ -32,6 +35,10 @@ func _ao_mostrar_fala(fala: Dictionary) -> void:
 
 func _ao_escolher(id_fala: String, id_escolha: String) -> void:
 	_respostas[id_fala] = id_escolha
+
+
+func _abrir_caderno() -> void:
+	_caderno.abrir(GameManager.pistas_coletadas())
 
 
 ## As respostas só são gravadas aqui: quem sai no meio recomeça a cena.

@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
+[ext_resource type="PackedScene" path="res://cenas/caderno.tscn" id="2"]
 
 [node name="HUD" type="CanvasLayer"]
 process_mode = 3
@@ -90,6 +91,16 @@ offset_right = -16.0
 offset_bottom = -8.0
 focus_mode = 0
 text = "Dica"
+
+[node name="BotaoCaderno" type="Button" parent="Area"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 176.0
+offset_bottom = 100.0
+focus_mode = 0
+text = "Caderno"
 
 [node name="Aviso" type="ColorRect" parent="."]
 unique_name_in_owner = true
@@ -221,3 +232,6 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
+
+[node name="Caderno" parent="." instance=ExtResource("2")]
+unique_name_in_owner = true

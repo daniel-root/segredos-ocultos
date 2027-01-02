@@ -38,6 +38,13 @@
         "null"
       ]
     },
+    "fala_encerramento": {
+      "description": "Fala opcional na tela de vitória da busca.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "status_arte": {
       "description": "Controle da equipe de arte. O jogo ignora.",
       "type": "string",
@@ -223,6 +230,11 @@
                 "texto"
               ],
               "additionalProperties": false,
+              "dependentRequired": {
+                "caderno": [
+                  "volta"
+                ]
+              },
               "properties": {
                 "id": {
                   "$ref": "#/$defs/id"
@@ -234,6 +246,11 @@
                 "falas": {
                   "description": "Falas que tocam depois desta escolha.",
                   "$ref": "#/$defs/falas"
+                },
+                "caderno": {
+                  "description": "true: abre o Caderno de Pistas. Exige \"volta\": true.",
+                  "type": "boolean",
+                  "default": false
                 },
                 "volta": {
                   "description": "true: repete a pergunta depois das falas e não grava resposta.",

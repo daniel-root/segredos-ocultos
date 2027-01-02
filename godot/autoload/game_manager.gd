@@ -92,6 +92,33 @@ func pontuacao_total() -> int:
 	return total
 
 
+## Pistas para o Caderno, na ordem em que foram achadas: as já salvas e as "extras"
+## da cena em andamento. Cada uma é o objeto do JSON (nome, pista, sprite).
+func pistas_coletadas(extras: Array[String] = []) -> Array[Dictionary]:
+	var chaves: Array[String] = pistas.duplicate()
+	for extra: String in extras:
+		if not chaves.has(extra):
+			chaves.append(extra)
+	var lista: Array[Dictionary] = []
+	for chave: String in chaves:
+		var objeto: Dictionary = _dados_da_pista(chave)
+		if not objeto.is_empty():
+			lista.append(objeto)
+	return lista
+
+
+## Chave no formato "cena/objeto". Devolve {} se o objeto não existir mais no JSON.
+func _dados_da_pista(chave: String) -> Dictionary:
+	var partes: PackedStringArray = chave.split("/")
+	if partes.size() != 2:
+		return {}
+	var objetos: Array = dados_da_cena(partes[0]).get("objetos", [])
+	for objeto: Dictionary in objetos:
+		if str(objeto["id"]) == partes[1]:
+			return objeto
+	return {}
+
+
 func _avancar() -> bool:
 	if not cenas_concluidas.has(cena_atual):
 		cenas_concluidas.append(cena_atual)

@@ -5,6 +5,7 @@
     { "id": "rua", "arquivo": "res://dados/cenas/rua.json" },
     { "id": "banheiro", "arquivo": "res://dados/cenas/banheiro.json" },
     { "id": "varanda", "arquivo": "res://dados/cenas/varanda.json" },
+    { "id": "cozinha_chegada", "arquivo": "res://dados/cenas/cozinha_chegada.json" },
     { "id": "cozinha", "arquivo": "res://dados/cenas/cozinha.json" },
     { "id": "corredor", "arquivo": "res://dados/cenas/corredor.json" },
     { "id": "sala", "arquivo": "res://dados/cenas/sala.json" }

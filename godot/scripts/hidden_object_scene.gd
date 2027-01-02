@@ -36,6 +36,7 @@ func _ready() -> void:
 	GameManager.modo_relaxado_mudou.connect(_ao_mudar_modo_relaxado)
 	_hud.dica_pedida.connect(_ao_pedir_dica)
 	_hud.pausa_pedida.connect(_pausar)
+	_hud.caderno_pedido.connect(_abrir_caderno)
 	_centralizar()
 	_montar_fundo()
 	_preparar_partida()
@@ -153,6 +154,12 @@ func _pausar() -> void:
 		_hud.abrir_pausa()
 
 
+## As pistas da cena em andamento entram junto: ainda não foram salvas.
+func _abrir_caderno() -> void:
+	if _jogando:
+		_hud.abrir_caderno(GameManager.pistas_coletadas(_pistas_achadas))
+
+
 ## As hitboxes têm prioridade. A caixa do desenho vale em seguida, para que clicar em
 ## uma parte visível fora de uma hitbox recortada (ex.: cadáver) não conte como erro.
 func _objeto_em(ponto: Vector2) -> ObjetoEscondido:
@@ -245,6 +252,9 @@ func _conferir_vitoria() -> void:
 	AudioManager.tocar_efeito("vitoria")
 	var tem_proxima: bool = GameManager.concluir_cena(_partida.pontos, _pistas_achadas)
 	var texto: String = Dados.texto("vitoria_texto", {"pontos": _partida.pontos})
+	var fala: String = Dados.texto_opcional(_dados, "fala_encerramento")
+	if not fala.is_empty():
+		texto = "%s\n\n%s" % [fala, texto]
 	var botoes: Array[Dictionary] = []
 	if tem_proxima:
 		botoes.append({"texto": Dados.texto("proxima_cena"), "acao": GameManager.abrir_cena_atual})
