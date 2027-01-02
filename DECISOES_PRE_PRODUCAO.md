@@ -23,7 +23,7 @@
 | `display/window/stretch/mode` | `canvas_items` (texto e HUD nítidos em qualquer tela) |
 | `display/window/stretch/aspect` | `expand` (telas 19,5:9 e 20:9 sem barras grandes) |
 | `display/window/stretch/scale_mode` | `fractional` (integer scaling não se aplica à ilustração) |
-| Zoom e pan | Somente Mobile, como no GDD §3.1 |
+| Zoom e pan | PC (roda do mouse e arraste) e Mobile (pinça e arraste), até 2× |
 
 ## A3. Escopo do Capítulo 1
 

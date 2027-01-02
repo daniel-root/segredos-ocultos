@@ -6,6 +6,7 @@ signal modo_relaxado_mudou(ativo: bool)
 const Dados := preload("res://scripts/dados.gd")
 const VERSAO_SAVE: int = 1
 const CAMINHO_CAPITULO: String = "res://dados/%s.json"
+const CAMINHO_MAPA_JORNADA: String = "res://dados/mapa_jornada.json"
 const TELA_TITULO: String = "res://cenas/tela_titulo.tscn"
 const TELA_BUSCA: String = "res://cenas/hidden_object_scene.tscn"
 const TELA_NARRATIVA: String = "res://cenas/cena_narrativa.tscn"
@@ -117,6 +118,17 @@ func _dados_da_pista(chave: String) -> Dictionary:
 		if str(objeto["id"]) == partes[1]:
 			return objeto
 	return {}
+
+
+## Dados do mapa da jornada: os capítulos e o próximo destino, conforme o final escolhido.
+## Depois do último texto do capítulo, cena_atual é o id do final.
+func mapa_da_jornada() -> Dictionary:
+	var dados: Dictionary = Dados.carregar_json(CAMINHO_MAPA_JORNADA)
+	var destinos: Dictionary = dados.get("proximo_destino", {})
+	return {
+		"capitulos": dados.get("capitulos", []),
+		"destino": str(destinos.get(cena_atual, "")),
+	}
 
 
 func _avancar() -> bool:

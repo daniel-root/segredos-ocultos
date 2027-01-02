@@ -5,6 +5,7 @@ extends CanvasLayer
 signal dica_pedida
 signal pausa_pedida
 signal caderno_pedido
+signal zoom_pedido
 
 const Dados := preload("res://scripts/dados.gd")
 const ObjetoEscondido := preload("res://scripts/objeto_escondido.gd")
@@ -19,6 +20,7 @@ var _miniaturas: Dictionary = {}
 @onready var _botao_pausa: Button = %BotaoPausa
 @onready var _botao_dica: Button = %BotaoDica
 @onready var _botao_caderno: Button = %BotaoCaderno
+@onready var _botao_zoom: Button = %BotaoZoom
 @onready var _caderno: Caderno = %Caderno
 @onready var _lista: HBoxContainer = %Lista
 @onready var _aviso: ColorRect = %Aviso
@@ -45,6 +47,8 @@ func _ready() -> void:
 	_botao_pausa.pressed.connect(pausa_pedida.emit)
 	_botao_caderno.text = Dados.texto("caderno")
 	_botao_caderno.pressed.connect(caderno_pedido.emit)
+	_botao_zoom.pressed.connect(zoom_pedido.emit)
+	mostrar_zoom(false)
 	_relaxado.toggled.connect(GameManager.definir_modo_relaxado)
 	_volume_musica.value_changed.connect(GameManager.definir_volume_musica)
 	_volume_efeitos.value_changed.connect(GameManager.definir_volume_efeitos)
@@ -74,6 +78,10 @@ func mostrar_recarga_dica(segundos: int) -> void:
 
 func mostrar_modo_relaxado(ativo: bool) -> void:
 	_tempo.visible = not ativo
+
+
+func mostrar_zoom(ampliado: bool) -> void:
+	_botao_zoom.text = Dados.texto("zoom_menos" if ampliado else "zoom_mais")
 
 
 func montar_lista(objetos: Array[ObjetoEscondido]) -> void:
@@ -155,7 +163,6 @@ func _sair_para_menu() -> void:
 func abrir_caderno(pistas: Array[Dictionary]) -> void:
 	if not _aviso.visible and not _pausa.visible:
 		_caderno.abrir(pistas)
-
 
 ## No celular, afasta os botões laterais do entalhe da câmera.
 func _respeitar_area_segura() -> void:

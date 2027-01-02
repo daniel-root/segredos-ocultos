@@ -17,7 +17,7 @@
 * **Modelo de Negócio:** Gratuito (no momento), 100% *offline-friendly* e **sem sistema abusivo de energia**.
 * **Classificação Indicativa:** +14 anos (suspense/terror sobrenatural sem *gore* explícito).
 * **Idioma:** PT-BR como idioma principal, com todos os textos externalizados em JSON/`Resource` para futura localização.
-* **Resumo:** Jogo 2D solo de investigação, busca de objetos escondidos e narrativa *point-and-click* em Pixel Art. O jogador controla Ana Paula, uma investigadora criminal de Fortaleza (Ceará). Após o assassinato de seu vizinho Lucas em seu apartamento, ela conduz uma perícia pelos cômodos e arredores, coletando pistas e objetos místicos que revelam fenômenos sobrenaturais ligados às lendas do folclore brasileiro. No MVP, o foco é o **Capítulo 1 completo (Fortaleza/CE)**, encerrando com o gancho narrativo para a primeira lenda.
+* **Resumo:** Jogo 2D solo de investigação, busca de objetos escondidos e narrativa *point-and-click* em Pixel Art. O jogador controla Ana Paula, uma perita criminal de Fortaleza (Ceará). Após o assassinato de seu vizinho Lucas em seu apartamento, ela conduz uma perícia pelos cômodos e arredores, coletando pistas e objetos místicos que revelam fenômenos sobrenaturais ligados às lendas do folclore brasileiro. No MVP, o foco é o **Capítulo 1 completo (Fortaleza/CE)**, encerrando com o gancho narrativo para a primeira lenda.
 
 ### Público-Alvo
 
@@ -93,7 +93,7 @@ O loop do MVP segue um ciclo direto de investigação por cenas:
 
 ### Premissa e Tom
 
-* **Premissa:** Ana Paula, investigadora criminal moradora de Fortaleza (Ceará), investiga o **assassinato de seu vizinho Lucas** em seu apartamento. A perícia revela objetos rituais e vestígios que apontam para um mistério sobrenatural ligado ao folclore brasileiro.
+* **Premissa:** Ana Paula, perita criminal moradora de Fortaleza (Ceará), investiga o **assassinato de seu vizinho Lucas** em seu apartamento. A perícia revela objetos rituais e vestígios que apontam para um mistério sobrenatural ligado ao folclore brasileiro.
 * **Tom:** Suspense investigativo sério, sombrio e imersivo, com alívio leve apenas em falas pontuais sem quebrar a tensão.
 * **Temas:** Cultura cearense e brasileira, preservação cultural e ambiental, diversidade e quebra de estereótipos do folclore.
 
@@ -106,7 +106,7 @@ O loop do MVP segue um ciclo direto de investigação por cenas:
 
 | Personagem | Papel | Diretriz Visual e Narrativa |
 | :--- | :--- | :--- |
-| **Ana Paula (Paula)** | Protagonista jogável | Investigadora criminal de Fortaleza (CE). Identidade visual **unificada** entre sprite de cena e retrato de diálogo: mulher afro-brasileira/cearense, turbante marcante e roupa de campo investigativa. Corajosa, inteligente e observadora. |
+| **Ana Paula (Paula)** | Protagonista jogável | Perita criminal de Fortaleza (CE). Identidade visual **unificada** entre sprite de cena e retrato de diálogo: mulher afro-brasileira/cearense, turbante marcante e roupa de campo investigativa. Corajosa, inteligente e observadora. |
 | **Lucas** | Vítima / Catalisador | Vizinho assassinado em seu apartamento no início do jogo. Presente como cadáver/evidência inicial e em referências/pistas da investigação. |
 | **Mentor(a) / Entidade (Gancho)** | Suporte / Expansão | Gancho narrativo conectando as evidências do apartamento à mãe de Santo (mentora mística) e às primeiras manifestações das criaturas folclóricas. |
 
@@ -139,6 +139,7 @@ O loop do MVP segue um ciclo direto de investigação por cenas:
   5. **Tela de Pausa / Opções:** Controle de volume (Música/SFX), alternância de Modo Relaxado e retorno ao menu.
   6. **Tela de *Game Over* / Falha:** Mensagem temática e botão **"Tentar Novamente"** (reinicia apenas a cena atual).
   7. **Tela de Conclusão do Capítulo 1:** Exibição do final alcançado (entre os 2 finais simples), pontuação total e gancho para o próximo capítulo.
+  8. **[APROVADO em 2027-01-01] Mapa da Jornada:** aparece ao fim do Cap. 1. Mostra os capítulos, o progresso e, conforme o final escolhido, para onde o jogador deve seguir. A partir de 2 capítulos, regiões ainda não feitas aparecem como silhueta sem nome. Deslocamento entre regiões por cena narrativa curta de transição; sem fast travel e sem viagem no tempo. Portal só como limiar narrativo, no máximo um por capítulo. Termos: "capítulo" e "cena", não "fase". Detalhes na Bíblia Narrativa §11.5.
 
 ### 5.3. Áudio
 

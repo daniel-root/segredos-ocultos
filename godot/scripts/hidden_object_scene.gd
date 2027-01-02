@@ -6,8 +6,9 @@ const PartidaBusca := preload("res://scripts/partida_busca.gd")
 const ObjetoEscondido := preload("res://scripts/objeto_escondido.gd")
 const AreaDica := preload("res://scripts/area_dica.gd")
 const Hud := preload("res://scripts/hud.gd")
+const ZoomCena := preload("res://scripts/zoom_cena.gd")
 
-const TAMANHO_CENA: Vector2 = Vector2(1280.0, 720.0)
+const TAMANHO_CENA: Vector2 = ZoomCena.TAMANHO_CENA
 const COR_ACERTO: Color = Color(1.0, 0.89, 0.3)
 const COR_ERRO: Color = Color(1.0, 0.42, 0.42)
 const COR_FALA: Color = Color(1.0, 0.96, 0.88)
@@ -21,23 +22,24 @@ var _id_da_dica: String = ""
 var _fala_na_tela: Label = null
 var _jogando: bool = false
 
-@onready var _mundo: Node2D = $Mundo
+@onready var _mundo: ZoomCena = $Mundo
 @onready var _fundo: Sprite2D = $Mundo/Fundo
 @onready var _enfeites: Node2D = $Mundo/Enfeites
 @onready var _camada_objetos: Node2D = $Mundo/Objetos
 @onready var _area_dica: AreaDica = $Mundo/AreaDica
-@onready var _efeitos: Node2D = $Mundo/Efeitos
+@onready var _efeitos: Node2D = $Efeitos
 @onready var _hud: Hud = $HUD
 
 
 func _ready() -> void:
 	_dados = GameManager.dados_para_tela("objetos")
-	get_viewport().size_changed.connect(_centralizar)
 	GameManager.modo_relaxado_mudou.connect(_ao_mudar_modo_relaxado)
 	_hud.dica_pedida.connect(_ao_pedir_dica)
 	_hud.pausa_pedida.connect(_pausar)
 	_hud.caderno_pedido.connect(_abrir_caderno)
-	_centralizar()
+	_mundo.tocou.connect(_ao_tocar)
+	_hud.zoom_pedido.connect(_mundo.alternar)
+	_mundo.zoom_mudou.connect(_hud.mostrar_zoom)
 	_montar_fundo()
 	_preparar_partida()
 	AudioManager.tocar_musica()
@@ -58,35 +60,22 @@ func _notification(what: int) -> void:
 		_pausar()
 
 
-## O toque chega aqui como clique (emulate_mouse_from_touch é o padrão do Godot).
-## Cliques na interface são consumidos pela HUD e não contam como erro.
-func _unhandled_input(evento: InputEvent) -> void:
-	var clique: InputEventMouseButton = evento as InputEventMouseButton
-	if not _jogando or clique == null:
+## "ponto" já vem em coordenadas da cena, com ou sem zoom.
+func _ao_tocar(ponto: Vector2) -> void:
+	if not _jogando:
 		return
-	if not clique.pressed or clique.button_index != MOUSE_BUTTON_LEFT:
-		return
-	var local: InputEventMouseButton = _mundo.make_input_local(clique) as InputEventMouseButton
-	# A moldura lateral não faz parte da cena: não acerta nem erra.
-	if not Rect2(Vector2.ZERO, TAMANHO_CENA).has_point(local.position):
-		return
-	var objeto: ObjetoEscondido = _objeto_em(local.position)
+	var objeto: ObjetoEscondido = _objeto_em(ponto)
 	if objeto != null:
 		_acertar(objeto)
 		return
-	var enfeite: Dictionary = _enfeite_neutro_em(local.position)
+	var enfeite: Dictionary = _enfeite_neutro_em(ponto)
 	if enfeite.is_empty():
-		_errar(local.position)
+		_errar(ponto)
 	else:
 		_comentar(enfeite)
 
 
 # --- Montagem ---
-
-## Em telas mais largas que 16:9, a cena fica no centro e a moldura cobre o resto.
-func _centralizar() -> void:
-	_mundo.position = ((get_viewport_rect().size - TAMANHO_CENA) / 2.0).round()
-
 
 func _montar_fundo() -> void:
 	_fundo.texture = load(str(_dados["fundo"])) as Texture2D
@@ -103,6 +92,7 @@ func _preparar_partida() -> void:
 	_objetos.clear()
 	_pistas_achadas.clear()
 	_area_dica.esconder()
+	_mundo.mostrar_tudo()
 	var ids: Array[String] = []
 	for dados: Dictionary in _dados["objetos"]:
 		var objeto: ObjetoEscondido = ObjetoEscondido.new()
@@ -158,7 +148,6 @@ func _pausar() -> void:
 func _abrir_caderno() -> void:
 	if _jogando:
 		_hud.abrir_caderno(GameManager.pistas_coletadas(_pistas_achadas))
-
 
 ## As hitboxes têm prioridade. A caixa do desenho vale em seguida, para que clicar em
 ## uma parte visível fora de uma hitbox recortada (ex.: cadáver) não conte como erro.
@@ -238,6 +227,8 @@ func _ao_pedir_dica() -> void:
 			_id_da_dica = id
 			_area_dica.mostrar(objeto.hitbox, Dados.regra("dica_destaque_segundos"))
 			AudioManager.tocar_efeito("dica")
+			# Com zoom, o destaque poderia ficar fora da tela.
+			_mundo.mostrar_tudo()
 
 
 func _ao_mudar_modo_relaxado(ativo: bool) -> void:
@@ -272,6 +263,7 @@ func _ao_esgotar_tempo() -> void:
 	])
 
 
+## "ponto" é da cena, mas o texto fica fora do zoom: mesmo tamanho e sempre à vista.
 func _texto_flutuante(
 	ponto: Vector2, texto: String, cor: Color, duracao: float = 1.0
 ) -> Label:
@@ -284,7 +276,9 @@ func _texto_flutuante(
 	_efeitos.add_child(rotulo)
 	# Centraliza no ponto sem deixar o texto sair da cena.
 	var limite: Vector2 = TAMANHO_CENA - rotulo.get_minimum_size()
-	var origem: Vector2 = ponto - rotulo.get_minimum_size() / 2.0
+	_efeitos.position = _mundo.origem()
+	var na_tela: Vector2 = _mundo.transform * ponto - _efeitos.position
+	var origem: Vector2 = na_tela - rotulo.get_minimum_size() / 2.0
 	rotulo.position = origem.clamp(Vector2(0.0, 50.0), limite)
 	var animacao: Tween = rotulo.create_tween()
 	animacao.tween_property(rotulo, "position:y", rotulo.position.y - 50.0, duracao)
