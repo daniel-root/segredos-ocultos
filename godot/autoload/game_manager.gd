@@ -4,6 +4,7 @@ extends Node
 signal modo_relaxado_mudou(ativo: bool)
 
 const Dados := preload("res://scripts/dados.gd")
+const Anotacoes := preload("res://scripts/anotacoes.gd")
 const VERSAO_SAVE: int = 1
 const CAMINHO_CAPITULO: String = "res://dados/%s.json"
 const CAMINHO_MAPA_JORNADA: String = "res://dados/mapa_jornada.json"
@@ -18,7 +19,7 @@ var capitulo_id: String = "capitulo_01"
 var cena_atual: String = ""
 var cenas_concluidas: Array[String] = []
 var pontos_por_cena: Dictionary = {}
-## Pistas coletadas, no formato "cena/objeto".
+## Todos os objetos achados, no formato "cena/objeto", inclusive os que não geram anotação.
 var pistas: Array[String] = []
 ## Respostas do jogador nos diálogos: "cena/fala" -> id da escolha.
 var escolhas: Dictionary = {}
@@ -93,19 +94,35 @@ func pontuacao_total() -> int:
 	return total
 
 
-## Pistas para o Caderno, na ordem em que foram achadas: as já salvas e as "extras"
-## da cena em andamento. Cada uma é o objeto do JSON (nome, pista, sprite).
-func pistas_coletadas(extras: Array[String] = []) -> Array[Dictionary]:
-	var chaves: Array[String] = pistas.duplicate()
-	for extra: String in extras:
-		if not chaves.has(extra):
-			chaves.append(extra)
-	var lista: Array[Dictionary] = []
-	for chave: String in chaves:
+## Objetos achados, na ordem de descoberta: os já salvos e os "extras" da cena em
+## andamento. Vai de "cena/objeto" para o objeto do JSON, sem repetir chave.
+func objetos_achados(extras: Array[String] = []) -> Dictionary:
+	var achados: Dictionary = {}
+	for chave: String in pistas + extras:
 		var objeto: Dictionary = _dados_da_pista(chave)
-		if not objeto.is_empty():
-			lista.append(objeto)
-	return lista
+		if objeto.is_empty():
+			push_warning("Objeto desconhecido no progresso, ignorado: %s" % chave)
+		else:
+			achados[chave] = objeto
+	return achados
+
+
+## O que o Caderno mostra (formato em anotacoes.gd). Todas as telas usam esta função.
+func conteudo_do_caderno(extras: Array[String] = []) -> Dictionary:
+	if not _capitulo().has("caderno"):
+		return Anotacoes.por_objeto(objetos_achados(extras))
+	return Anotacoes.por_anotacao(_dados_do_caderno(), objetos_achados(extras))
+
+
+## Lanterna, distintivo, luvas e chave, por exemplo, pontuam sem virar anotação.
+func gera_anotacao(chave: String) -> bool:
+	return not Anotacoes.so_de_busca(_dados_do_caderno(), chave)
+
+
+## {} quando o capítulo não tem anotações ou o arquivo não pôde ser lido.
+func _dados_do_caderno() -> Dictionary:
+	var caminho: String = Dados.texto_opcional(_capitulo(), "caderno")
+	return {} if caminho.is_empty() else Dados.carregar_json(caminho)
 
 
 ## Chave no formato "cena/objeto". Devolve {} se o objeto não existir mais no JSON.

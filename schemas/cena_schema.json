@@ -215,6 +215,10 @@
             "description": "Id em godot/dados/personagens.json. Sem ele, a fala é narração.",
             "$ref": "#/$defs/id"
           },
+          "expressao": {
+            "description": "Chave de 'expressoes' do personagem em personagens.json. Sem ela, vale o retrato padrão.",
+            "$ref": "#/$defs/id"
+          },
           "texto": {
             "type": "string",
             "minLength": 1

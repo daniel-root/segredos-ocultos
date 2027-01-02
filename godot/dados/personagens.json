@@ -1,6 +1,13 @@
 {
   "ana_paula": {
     "nome": "Ana Paula",
-    "retrato": "res://assets/personagens/ana_paula_retrato.png"
+    "retrato": "res://assets/personagens/ana_paula_retrato.png",
+    "expressoes": {
+      "neutra": "res://assets/personagens/ana_paula_retrato.png",
+      "atenta": "res://assets/personagens/ana_paula_atenta.png",
+      "preocupada": "res://assets/personagens/ana_paula_preocupada.png",
+      "abalada": "res://assets/personagens/ana_paula_abalada.png",
+      "determinada": "res://assets/personagens/ana_paula_determinada.png"
+    }
   }
 }

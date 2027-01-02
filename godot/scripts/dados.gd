@@ -31,7 +31,7 @@ static func texto_opcional(dados: Dictionary, campo: String) -> String:
 	return "" if valor == null else str(valor)
 
 
-## Nome e retrato de um personagem. Id vazio (narração) devolve {}.
+## Nome, retrato e expressões de um personagem. Id vazio (narração) devolve {}.
 static func personagem(id: String) -> Dictionary:
 	if id.is_empty():
 		return {}
@@ -40,6 +40,25 @@ static func personagem(id: String) -> Dictionary:
 		push_error("Personagem ausente: %s" % id)
 		return {}
 	return personagens[id]
+
+
+## Retrato de um personagem na expressão da fala. Sem expressão, ou se ela não puder ser
+## carregada, vale o "retrato" padrão. Devolve null quando nem ele existe.
+static func retrato(dados_personagem: Dictionary, expressao: String) -> Texture2D:
+	if not expressao.is_empty():
+		var expressoes: Variant = dados_personagem.get("expressoes")
+		if expressoes is Dictionary:
+			var textura: Texture2D = _carregar_textura((expressoes as Dictionary).get(expressao))
+			if textura != null:
+				return textura
+		push_warning("Expressão indisponível, usando o retrato padrão: %s" % expressao)
+	return _carregar_textura(dados_personagem.get("retrato"))
+
+
+static func _carregar_textura(caminho: Variant) -> Texture2D:
+	if not (caminho is String) or not ResourceLoader.exists(caminho):
+		return null
+	return load(caminho) as Texture2D
 
 
 ## Valor numérico de dados/regras.json.

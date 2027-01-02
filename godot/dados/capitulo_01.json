@@ -12,5 +12,6 @@
     { "id": "sala", "arquivo": "res://dados/cenas/sala.json" }
   ],
   "escolha_final_apos_cena": "sala",
-  "finais": "res://dados/finais.json"
+  "finais": "res://dados/finais.json",
+  "caderno": "res://dados/caderno_01.json"
 }

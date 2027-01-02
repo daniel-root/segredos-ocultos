@@ -7,6 +7,7 @@ const ObjetoEscondido := preload("res://scripts/objeto_escondido.gd")
 const AreaDica := preload("res://scripts/area_dica.gd")
 const Hud := preload("res://scripts/hud.gd")
 const ZoomCena := preload("res://scripts/zoom_cena.gd")
+const LuzSala := preload("res://scripts/iluminacao_sala.gd")
 
 const TAMANHO_CENA: Vector2 = ZoomCena.TAMANHO_CENA
 const COR_ACERTO: Color = Color(1.0, 0.89, 0.3)
@@ -98,6 +99,8 @@ func _preparar_partida() -> void:
 		var objeto: ObjetoEscondido = ObjetoEscondido.new()
 		objeto.configurar(dados)
 		_camada_objetos.add_child(objeto)
+		if str(_dados["id"]) == "sala":
+			LuzSala.new().aplicar(objeto, objeto.id)
 		_objetos.append(objeto)
 		ids.append(objeto.id)
 	if OS.is_debug_build():
@@ -144,10 +147,11 @@ func _pausar() -> void:
 		_hud.abrir_pausa()
 
 
-## As pistas da cena em andamento entram junto: ainda não foram salvas.
+## Os achados da cena em andamento entram junto: ainda não foram salvos.
 func _abrir_caderno() -> void:
 	if _jogando:
-		_hud.abrir_caderno(GameManager.pistas_coletadas(_pistas_achadas))
+		_hud.abrir_caderno(GameManager.conteudo_do_caderno(_pistas_achadas))
+
 
 ## As hitboxes têm prioridade. A caixa do desenho vale em seguida, para que clicar em
 ## uma parte visível fora de uma hitbox recortada (ex.: cadáver) não conte como erro.
@@ -200,11 +204,17 @@ func _acertar(objeto: ObjetoEscondido) -> void:
 	_texto_flutuante(objeto.position, Dados.texto("acerto", valores), COR_ACERTO)
 	# Impede cliques enquanto a pista ou a vitória estão na tela.
 	_jogando = not _partida.todos_achados()
+	# Todo objeto fica registrado no progresso, mesmo sem comentário ou anotação.
+	var chave: String = "%s/%s" % [GameManager.cena_atual, objeto.id]
+	_pistas_achadas.append(chave)
 	if objeto.pista.is_empty():
 		_conferir_vitoria()
 		return
-	_pistas_achadas.append("%s/%s" % [GameManager.cena_atual, objeto.id])
-	_hud.mostrar_aviso(Dados.texto("nova_pista"), objeto.pista, [
+	# O que não vai para o Caderno mostra o comentário sem se anunciar como pista.
+	var titulo: String = objeto.nome
+	if GameManager.gera_anotacao(chave):
+		titulo = Dados.texto("nova_pista")
+	_hud.mostrar_aviso(titulo, objeto.pista, [
 		{"texto": Dados.texto("continuar"), "acao": _conferir_vitoria},
 	], objeto.icone)
 

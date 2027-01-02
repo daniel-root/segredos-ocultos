@@ -43,7 +43,7 @@ func _ao_escolher(id_fala: String, id_escolha: String) -> void:
 
 
 func _abrir_caderno() -> void:
-	_caderno.abrir(GameManager.pistas_coletadas())
+	_caderno.abrir(GameManager.conteudo_do_caderno())
 
 
 ## As respostas só são gravadas aqui: quem sai no meio recomeça a cena.

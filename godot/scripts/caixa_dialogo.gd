@@ -2,7 +2,8 @@ extends Control
 ## Caixa de diálogo com retrato, nome e até 3 escolhas. Toca uma lista de falas do JSON
 ## e avisa por sinais. Não conhece a cena nem o progresso do jogo.
 ##
-## Fala: {"texto", "quem"?, "som"?, "id"?, "escolhas"?}. Sem "quem", é narração.
+## Fala: {"texto", "quem"?, "expressao"?, "som"?, "id"?, "escolhas"?}. Sem "quem", é
+## narração. Sem "expressao", vale o retrato padrão do personagem.
 ## Escolha: {"id", "texto", "falas"?, "volta"?, "caderno"?}. As "falas" dela tocam em
 ## seguida, e "volta": true repete a pergunta depois delas. "caderno": true pede o Caderno.
 
@@ -58,10 +59,11 @@ func _mostrar() -> void:
 	var personagem: Dictionary = Dados.personagem(Dados.texto_opcional(_atual, "quem"))
 	var narracao: bool = personagem.is_empty()
 	_nome.visible = not narracao
-	_retrato.visible = not narracao
+	# Resolvido a cada fala, para a expressão anterior nunca continuar na tela.
+	_retrato.texture = Dados.retrato(personagem, Dados.texto_opcional(_atual, "expressao"))
+	_retrato.visible = _retrato.texture != null
 	if not narracao:
 		_nome.text = str(personagem["nome"])
-		_retrato.texture = load(str(personagem["retrato"])) as Texture2D
 	_texto.text = str(_atual["texto"])
 	_texto.horizontal_alignment = (
 		HORIZONTAL_ALIGNMENT_CENTER if narracao else HORIZONTAL_ALIGNMENT_LEFT
